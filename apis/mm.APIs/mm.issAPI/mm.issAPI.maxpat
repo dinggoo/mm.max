@@ -3,16 +3,131 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 1,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 99.0, 90.0, 1094.0, 676.0 ],
+        "rect": [ 134.0, 164.0, 1415.0, 882.0 ],
         "gridonopen": 2,
         "subpatcher_template": "Untitled1_template",
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-30",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 1504.0, 334.1769316909295, 69.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0
+                    },
+                    "text": "dict.unpack"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-28",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 1330.6666666666667, 295.5102650242628, 102.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0
+                    },
+                    "text": "dict.unpack body:"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-58",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1330.6666666666667, 406.1769316909295, 341.48936170212767, 115.64613661814114 ]
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-54",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1386.6666666666667, 334.1769316909295, 69.0, 22.0 ],
+                    "text": "s to_parser"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-23",
+                    "linecount": 3,
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1330.6666666666667, 148.84359835759616, 230.0, 49.0 ],
+                    "presentation_linecount": 3,
+                    "text": "clear, set url https://api.wheretheiss.at/v1/satellites/25544, set parse_type json, bang"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-24",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 5,
+                    "outlettype": [ "dictionary", "", "", "", "" ],
+                    "patching_rect": [ 1330.6666666666667, 208.84359835759616, 150.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0,
+                        "parameter_enable": 0,
+                        "parameter_mappable": 0
+                    },
+                    "text": "dict maxurl_request"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-25",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "dictionary", "" ],
+                    "patching_rect": [ 1330.6666666666667, 258.1769316909295, 60.0, 22.0 ],
+                    "text": "maxurl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-15",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 206.0, 209.0, 244.0, 22.0 ],
+                    "text": "https://api.wheretheiss.at/v1/satellites/25544"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-11",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 5,
+                    "outlettype": [ "dictionary", "", "", "", "" ],
+                    "patching_rect": [ 363.0, 625.0, 61.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0,
+                        "parameter_enable": 0,
+                        "parameter_mappable": 0
+                    },
+                    "text": "dict"
+                }
+            },
             {
                 "box": {
                     "id": "obj-20",
@@ -110,7 +225,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 1,
                             "architecture": "x64",
                             "modernui": 1
@@ -785,7 +900,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -915,7 +1030,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -992,7 +1107,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 1,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -1136,7 +1251,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 1,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -1210,7 +1325,7 @@
                                                                         "fileversion": 1,
                                                                         "appversion": {
                                                                             "major": 9,
-                                                                            "minor": 1,
+                                                                            "minor": 2,
                                                                             "revision": 1,
                                                                             "architecture": "x64",
                                                                             "modernui": 1
@@ -1883,7 +1998,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 1,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -2003,7 +2118,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 1,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -3247,7 +3362,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -5970,7 +6085,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 1,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -7505,7 +7620,7 @@
                                 }
                             }
                         ],
-                        "toolbaradditions": [ "BEAP", "Vizzie", "TS.Modular", "Vsynth" ]
+                        "toolbaradditions": [ "BEAP", "Vizzie", "TS.Modular", "Vsynth", "Auzzie", "ABL Effect Modules" ]
                     },
                     "patching_rect": [ 518.0, 186.0, 641.0, 249.0 ],
                     "viewvisibility": 1
@@ -7543,7 +7658,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 12.0, 346.0, 20.0 ],
-                    "presentation_linecount": 2,
                     "text": "Get data from the ISS space station location phase API"
                 }
             },
@@ -7555,7 +7669,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 34.0, 155.0, 47.0 ],
-                    "presentation_linecount": 3,
                     "text": "By Mark Meeuwenoord\nwww.dinggoo.nl\n2025"
                 }
             },
@@ -7567,7 +7680,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 77.0, 254.0, 33.0 ],
-                    "presentation_linecount": 2,
                     "text": "For info and excact workings of the API see https://wheretheiss.at/w/developer"
                 }
             },
@@ -7768,7 +7880,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 153.0, 425.0, 141.0, 22.0 ],
-                    "text": "progress 114. 114. 0. 0."
+                    "text": "progress 310. 310. 0. 0."
                 }
             },
             {
@@ -7810,29 +7922,36 @@
                     "maxclass": "dict.view",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 310.0, 566.0, 183.93464010953903, 137.1466616988182 ]
+                    "patching_rect": [ 525.0, 571.0, 183.93464010953903, 137.1466616988182 ]
                 }
             },
             {
                 "box": {
                     "data": {
                         "body": {
-                            "message": "success",
-                            "timestamp": 1765544942,
-                            "iss_position": {
-                                "longitude": "-109.2251",
-                                "latitude": "29.0381"
-                            }
+                            "name": "iss",
+                            "id": 25544,
+                            "latitude": 37.19326604256,
+                            "longitude": -68.31289317112,
+                            "altitude": 416.65307899092,
+                            "velocity": 27605.313651374,
+                            "visibility": "daylight",
+                            "footprint": 4490.3964816573,
+                            "timestamp": 1796307426,
+                            "daynum": 2461378.0952083,
+                            "solar_lat": -22.14942352131,
+                            "solar_lon": 323.17832187867,
+                            "units": "kilometers"
                         },
-                        "header": "HTTP/1.1 200 OK\r\nServer: nginx/1.10.3\r\nDate: Fri, 12 Dec 2025 13:09:02 GMT\r\nContent-Type: application/json\r\nContent-Length: 114\r\nConnection: keep-alive\r\naccess-control-allow-origin: *\r\n\r\n",
+                        "header": "HTTP/1.1 200 OK\r\nDate: Thu, 03 Dec 2026 14:17:06 GMT\r\nServer: Apache/2.2.22 (Ubuntu)\r\nX-Powered-By: PHP/5.3.10-1ubuntu3.26\r\nX-Rate-Limit-Limit: 350\r\nX-Rate-Limit-Remaining: 234\r\nX-Rate-Limit-Interval: 5 minutes\r\nAccess-Control-Allow-Origin: *\r\nX-Apache-Time: D=19173\r\nCache-Control: max-age=0, no-cache\r\nContent-Length: 310\r\nContent-Type: application/json\r\n\r\n",
                         "status": 200,
                         "connect_code": 0,
-                        "url": "http://api.open-notify.org/iss-now.json",
+                        "url": "https://api.wheretheiss.at/v1/satellites/25544",
                         "file_time": -1,
-                        "total_time": 0.17139,
+                        "total_time": 5.959438,
                         "size_upload": 0.0,
-                        "size_download": 114.0,
-                        "content_length_download": 114.0,
+                        "size_download": 310.0,
+                        "content_length_download": 310.0,
                         "content_length_upload": 0.0,
                         "content_type": "application/json"
                     },
@@ -7866,7 +7985,7 @@
                 "box": {
                     "data": {
                         "http_method": "get",
-                        "url": "http://api.open-notify.org/iss-now.json",
+                        "url": "https://api.wheretheiss.at/v1/satellites/25544",
                         "parse_type": "json"
                     },
                     "fontname": "Arial",
@@ -7914,6 +8033,12 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-477", 0 ],
+                    "source": [ "obj-15", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-13", 0 ],
                     "source": [ "obj-16", 0 ]
                 }
@@ -7940,6 +8065,45 @@
                 "patchline": {
                     "destination": [ "obj-1", 4 ],
                     "source": [ "obj-20", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-24", 0 ],
+                    "source": [ "obj-23", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-25", 0 ],
+                    "source": [ "obj-24", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-28", 0 ],
+                    "source": [ "obj-25", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-30", 0 ],
+                    "order": 0,
+                    "source": [ "obj-28", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-54", 0 ],
+                    "order": 1,
+                    "source": [ "obj-28", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-58", 0 ],
+                    "order": 2,
+                    "source": [ "obj-28", 0 ]
                 }
             },
             {
@@ -8029,6 +8193,13 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-11", 0 ],
+                    "order": 0,
+                    "source": [ "obj-480", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-474", 1 ],
                     "source": [ "obj-480", 1 ]
                 }
@@ -8036,6 +8207,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-476", 0 ],
+                    "order": 1,
                     "source": [ "obj-480", 0 ]
                 }
             },
@@ -8167,6 +8339,6 @@
             "inherited_shortname": 1
         },
         "autosave": 0,
-        "toolbaradditions": [ "BEAP", "Vizzie", "Vsynth" ]
+        "toolbaradditions": [ "BEAP", "Vizzie", "Vsynth", "Auzzie", "ABL Effect Modules" ]
     }
 }

@@ -63,7 +63,7 @@
                     },
                     "text": "v8 @embed 1",
                     "textfile": {
-                        "text": "// READER: dictionary <name>  →  every value as a Max message: <path> <value>\n// e.g. \"latitude 52.3\"  or  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false becomes 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
+                        "text": "// READER: dictionary <name>  →  every value as a Max message: <key> <value>\n// e.g. \"latitude 52.3\"  or  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, keys) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], keys ? keys + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, keys, value ? 1 : 0); // true/false becomes 1/0\n  } else {\n    outlet(0, keys, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
                         "filename": "none",
                         "flags": 1,
                         "embed": 1,
@@ -175,7 +175,7 @@
                     "maxclass": "dict.view",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 1284.0, 421.0, 329.0, 155.0 ]
+                    "patching_rect": [ 1284.0, 330.0, 329.0, 155.0 ]
                 }
             },
             {
@@ -185,7 +185,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 1399.0, 357.0, 113.13868613138685, 22.0 ],
+                    "patching_rect": [ 1399.0, 281.0, 113.13868613138685, 22.0 ],
                     "text": "164.874887"
                 }
             },
@@ -196,7 +196,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 1290.0, 357.0, 99.27007299270072, 22.0 ],
+                    "patching_rect": [ 1290.0, 281.0, 99.27007299270072, 22.0 ],
                     "text": "1.519497"
                 }
             },
@@ -207,7 +207,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "", "", "" ],
-                    "patching_rect": [ 1356.0, 321.0, 170.0, 22.0 ],
+                    "patching_rect": [ 1356.0, 245.0, 170.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0
                     },
@@ -450,32 +450,6 @@
             },
             {
                 "box": {
-                    "id": "obj-20",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 1280.0, 245.0, 120.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "legacy": 0
-                    },
-                    "text": "dict.unpack body:"
-                }
-            },
-            {
-                "box": {
-                    "fontsize": 12.0,
-                    "id": "obj-21",
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 1405.0, 246.0, 116.0, 20.0 ],
-                    "text": "← body = the JSON",
-                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
-                }
-            },
-            {
-                "box": {
                     "fontface": 1,
                     "fontsize": 16.0,
                     "id": "obj-22",
@@ -546,13 +520,13 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 1725.0, 117.0, 536.1702127659574, 20.0 ],
-                    "text": "the reader sends every value out as  <path> <value>.  Pick what you need with [route]:",
+                    "text": "the reader sends every value out as  <key> <value>.  Pick what you need with [route]:",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
             },
             {
                 "box": {
-                    "code": "// READER: dictionary <name>  →  every value as a Max message: <path> <value>\n// e.g. \"latitude 52.3\"  or  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false becomes 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
+                    "code": "// READER: dictionary <name>  →  every value as a Max message: <key> <value>\n// e.g. \"latitude 52.3\"  or  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, keys) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], keys ? keys + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, keys, value ? 1 : 0); // true/false becomes 1/0\n  } else {\n    outlet(0, keys, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
                     "filename": "none",
                     "fontface": 0,
                     "fontname": "<Monospaced>",
@@ -683,7 +657,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 1717.0, 565.6666666666667, 700.0, 20.0 ],
-                    "text": "Another API? Click 'print', look in the Max Console for the path, and type it into [route].",
+                    "text": "Another API? Click 'print', look in the Max Console for the key, and type it into [route].",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
             },
@@ -739,7 +713,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 1775.0, 616.0, 230.0, 20.0 ],
-                    "text": "← every path + value to the Max Console",
+                    "text": "← every key + value to the Max Console",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
             }
@@ -799,19 +773,13 @@
                 "patchline": {
                     "destination": [ "obj-44", 0 ],
                     "order": 0,
-                    "source": [ "obj-20", 0 ]
+                    "source": [ "obj-24", 0 ]
                 }
             },
             {
                 "patchline": {
                     "destination": [ "obj-45", 0 ],
                     "order": 1,
-                    "source": [ "obj-20", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-20", 0 ],
                     "source": [ "obj-24", 0 ]
                 }
             },

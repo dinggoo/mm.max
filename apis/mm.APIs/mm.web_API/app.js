@@ -7,19 +7,19 @@ const LANG = document.documentElement.lang === "nl" ? "nl" : "en";
 const TXT = {
   en: {
     nourl: "no url yet: choose an API or type one", fetching: "fetching…", notjson: "the response is not JSON",
-    error: "ERROR: ", channel: "CHANNEL", path: "path", range: "range", output: "output", pin: "pin",
+    error: "ERROR: ", channel: "CHANNEL", path: "key", range: "range", output: "output", pin: "pin",
     servo: "servo", pwm: "PWM", onoff: "on/off", none: "–", notfound: "not found",
     connect: "Connect Arduino", disconnect: "Disconnect", connecting: "starting the board…",
     connected: "connected", notconnected: "not connected", nosupport: "Web Serial needs Chrome or Edge, on http://localhost or https://",
-    pick: "pick a path…", paths: (n) => `${n} paths`,
+    pick: "pick a key…", paths: (n) => `${n} keys`,
   },
   nl: {
     nourl: "nog geen url: kies een API of typ er een", fetching: "bezig met ophalen…", notjson: "het antwoord is geen JSON",
-    error: "FOUT: ", channel: "KANAAL", path: "pad", range: "bereik", output: "uitgang", pin: "pin",
+    error: "FOUT: ", channel: "KANAAL", path: "key", range: "bereik", output: "uitgang", pin: "pin",
     servo: "servo", pwm: "PWM", onoff: "aan/uit", none: "–", notfound: "niet gevonden",
     connect: "Verbind Arduino", disconnect: "Verbreek", connecting: "board start op…",
     connected: "verbonden", notconnected: "niet verbonden", nosupport: "Web Serial werkt in Chrome of Edge, op http://localhost of https://",
-    pick: "kies een pad…", paths: (n) => `${n} paden`,
+    pick: "kies een key…", paths: (n) => `${n} keys`,
   },
 }[LANG];
 

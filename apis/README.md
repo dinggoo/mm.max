@@ -2,6 +2,8 @@
 
 Web API integrations for Max/MSP with optional Arduino output.
 
+**Students:** these patches also have their own, smaller repo: [github.com/CMD-Breda-Avans/mm.api](https://github.com/CMD-Breda-Avans/mm.api) (fork of [dinggoo/mm.api](https://github.com/dinggoo/mm.api)). Download that one instead of the whole mm.max repo.
+
 **New to APIs? Start with the beginner tutorial (Dutch):** [PDF](tutorial/Tutorial_web-API_beginners_NL.pdf) · [web page](tutorial/index.html) (download the repo and open `tutorial/index.html` in your browser). It covers `mm.v8_simple_starter` (Max) and `mm.web_API` (browser + Arduino) step by step.
 
 ## Projects
@@ -31,7 +33,7 @@ General-purpose API reader built on Max 9's modern `[v8]` JavaScript (`fetch`, `
 Dutch version of mm.v8_API (Nederlandse versie), with its own file and send/receive names so both can be open at the same time.
 
 ### mm.v8_simple_starter
-The simplest v8 example: a `[v8]` fetcher writes JSON into a dict, and a second `[v8]` reader turns the dict into `<path> <value>` messages for `[route]`. Includes the same request with `[maxurl]` for comparison. English and Dutch patch. Requires Max 9.2+.
+The simplest v8 example: a `[v8]` fetcher writes JSON into a dict, and a second `[v8]` reader turns the dict into `<key> <value>` messages for `[route]` (keys inside a group are joined with a dot, e.g. `current.temperature_2m`). Includes the same request with `[maxurl]` for comparison. English and Dutch patch. Requires Max 9.2+.
 
 ### mm.v8_REST_starter
 Minimal REST client in a single `[v8.codebox]` using `fetch()`: `GET`, `POST`/`PUT`/`PATCH` (JSON body from a Max dict), `DELETE`, custom headers. Shows the classic `[maxurl]` request dict next to it for comparison, plus a servo section (ISS latitude → servo via the CMD sketch). English and Dutch patch included. Requires Max 9.2+.

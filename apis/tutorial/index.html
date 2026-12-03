@@ -4,80 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data van internet in je project · CMD Breda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jaldi:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
-  :root { --accent: #e5332a; --ink: #1d1d1f; --muted: #5d5d63; --line: #dcdce0; --soft: #f4f4f2; --blue: #2f55d4; }
+  /* Look and feel after cmdcamp.nl: Jaldi, grey page, white card, red (#dc0046) bars and big red step numbers */
+  @page { size: A4; margin: 15mm 15mm 17mm 15mm; }
+  :root { --red: #dc0046; --ink: rgba(0, 0, 0, .87); --muted: #666; --line: #dddddd; --code: #f5f2f0; --blue: #1e73be; }
   * { box-sizing: border-box; }
-  body { font: 10.2pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; }
-  h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 6pt; }
-  h2 { font-size: 18pt; margin: 0 0 8pt; padding-top: 2pt; border-bottom: 2px solid var(--ink); padding-bottom: 4pt; }
-  h3 { font-size: 12.5pt; margin: 14pt 0 4pt; }
-  p { margin: 0 0 7pt; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 11pt/1.45 Jaldi, "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 32pt; font-weight: 400; line-height: 1.05; margin: 4pt 0 8pt; }
+  h2 { font-size: 17pt; font-weight: 400; line-height: 1.2; color: #fff; background: var(--red); padding: 4pt 9pt 3pt; margin: 0 0 10pt; }
+  h3 { font-size: 13.5pt; font-weight: 700; margin: 14pt 0 3pt; }
+  p { margin: 0 0 6pt; }
+  b { font-weight: 700; }
+  a { color: var(--blue); text-decoration: none; }
   ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
-  li { margin-bottom: 3pt; }
-  code, .mono { font-family: Menlo, Consolas, monospace; font-size: 9pt; background: #efeff2; padding: 0.5pt 3pt; border-radius: 3px; }
-  pre { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; line-height: 1.45; background: #1f1f22; color: #e6e6e6;
-        padding: 8pt 10pt; border-radius: 6px; margin: 4pt 0 8pt; white-space: pre-wrap; overflow-wrap: anywhere; }
-  pre .k { color: #f5c242; } pre .c { color: #7fb26b; }
+  li { margin-bottom: 2pt; }
+  code, .mono { font-family: Consolas, Monaco, "Andale Mono", Menlo, monospace; font-size: 8.8pt; background: var(--code); padding: 0 3pt; border-radius: 2px; }
+  pre { font-family: Consolas, Monaco, "Andale Mono", Menlo, monospace; font-size: 8.6pt; line-height: 1.5; background: var(--code); color: #000;
+        border: 1px solid #ccc; padding: 7pt 10pt; margin: 4pt 0 8pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre .k { color: #905; } pre .c { color: #708090; }
   .page { page-break-after: always; }
   .page:last-child { page-break-after: auto; }
   .avoid { break-inside: avoid; }
-  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 9pt; margin-bottom: 6pt; }
-  .lead { font-size: 13pt; color: var(--muted); margin-bottom: 16pt; }
-  .box { border: 1px solid var(--line); border-radius: 8px; padding: 9pt 11pt; margin: 8pt 0; background: #fff; }
-  .tip { border-left: 4px solid var(--blue); background: #f1f4ff; border-radius: 4px; padding: 7pt 10pt; margin: 8pt 0; }
-  .warn { border-left: 4px solid var(--accent); background: #fff1f0; border-radius: 4px; padding: 7pt 10pt; margin: 8pt 0; }
-  .tip b:first-child, .warn b:first-child { display: block; margin-bottom: 2pt; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
-  .route { border: 2px solid var(--ink); border-radius: 10px; padding: 10pt 12pt; }
+
+  /* header bar like cmdcamp.nl: white, thin red line on top */
+  .brand { border-top: 4px solid var(--red); padding: 6pt 0 8pt; margin-bottom: 14pt; display: flex; align-items: baseline; gap: 8pt; border-bottom: 1px solid var(--line); }
+  .brand .logo { font-size: 20pt; font-weight: 700; letter-spacing: -.01em; }
+  .brand .logo span { color: var(--red); }
+  .brand .sub { color: var(--muted); font-size: 10pt; }
+  .lead { font-size: 13.5pt; color: var(--muted); margin-bottom: 12pt; }
+
+  .tip, .warn { padding: 6pt 10pt; margin: 8pt 0; background: #f2f6fa; border-left: 4px solid var(--blue); }
+  .warn { background: #fdeef3; border-left-color: var(--red); }
+  .tip, .warn, .box { break-inside: avoid; }
+  .tip b:first-child, .warn b:first-child { display: block; }
+  .box { border: 1px solid var(--line); padding: 8pt 10pt; margin: 8pt 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .route { border: 1px solid var(--line); border-top: 4px solid var(--red); padding: 8pt 11pt; background: #fff; }
   .route h3 { margin-top: 0; }
-  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1pt 6pt; border-radius: 10px; background: var(--ink); color: #fff; margin-right: 4pt; }
-  .step { display: grid; grid-template-columns: 22pt 1fr; gap: 8pt; margin: 8pt 0; break-inside: avoid; }
-  .num { width: 20pt; height: 20pt; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: flex;
-         align-items: center; justify-content: center; font-size: 10pt; margin-top: 1pt; }
-  .dot { display: inline-flex; width: 15pt; height: 15pt; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
-         font-size: 8.5pt; align-items: center; justify-content: center; margin-right: 3pt; vertical-align: 1pt; }
-  figure { margin: 6pt 0 10pt; break-inside: avoid; }
-  figure img, figure svg.fig { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid #bbb; }
-  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 3pt; }
-  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.6pt; }
-  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 1px solid var(--line); }
-  th { background: var(--soft); }
-  .legend td:first-child { width: 22pt; }
+  .tag { display: inline-block; font-size: 9pt; font-weight: 700; padding: 0 6pt; background: var(--red); color: #fff; margin-right: 5pt; }
+
+  /* steps: big red number, as on cmdcamp.nl */
+  .step { display: grid; grid-template-columns: 26pt 1fr; gap: 6pt; margin: 6pt 0; break-inside: avoid; }
+  .num { color: var(--red); font-weight: 700; font-size: 22pt; line-height: .95; text-align: center; }
+
+  /* callouts on the screenshots */
+  .dot { display: inline-flex; width: 15pt; height: 15pt; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700;
+         font-size: 9pt; align-items: center; justify-content: center; vertical-align: 1pt; line-height: 1; }
   .shot { position: relative; }
-  .shot .c { position: absolute; transform: translate(-50%, -50%); width: 17pt; height: 17pt; border-radius: 50%; background: var(--accent);
-             color: #fff; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
-  .crop { overflow: hidden; border-radius: 6px; border: 1px solid #bbb; position: relative; }
-  .crop img { position: absolute; display: block; }
-  .kbd { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; border: 1px solid #b9b9c0; border-bottom-width: 2px; border-radius: 4px; padding: 0 4pt; background: #fafafa; }
-  .footer-note { color: var(--muted); font-size: 8.6pt; }
-  .small { font-size: 9pt; color: var(--muted); }
+  .shot .c { position: absolute; transform: translate(-50%, -50%); width: 17pt; height: 17pt; border-radius: 50%; background: var(--red);
+             color: #fff; font-weight: 700; font-size: 10pt; line-height: 1; display: flex; align-items: center; justify-content: center;
+             border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+
+  figure { margin: 6pt 0 10pt; break-inside: avoid; }
+  figure img, figure svg.fig { width: 100%; height: auto; display: block; border: 1px solid #ccc; }
+  figcaption { font-size: 9.4pt; color: var(--muted); margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 10.4pt; }
+  th, td { text-align: left; vertical-align: top; padding: 3pt 6pt; border-bottom: 1px solid var(--line); }
+  th { background: #f1f1f1; font-weight: 700; }
+  .legend td:first-child { width: 24pt; }
+  .kbd { font-family: Consolas, Monaco, Menlo, monospace; font-size: 8.6pt; border: 1px solid #b9b9c0; border-bottom-width: 2px; border-radius: 3px; padding: 0 4pt; background: #fafafa; }
+  .footer-note { color: var(--muted); font-size: 9.4pt; }
+  .small { font-size: 9.8pt; color: var(--muted); }
   .check li { list-style: none; margin-left: -14pt; }
-  .check li::before { content: "☐ "; font-size: 11pt; }
-  /* ---------- on screen: one readable column ---------- */
+  .check li::before { content: "☐ "; }
+
+  /* ---------- on screen: grey page with a white card, like cmdcamp.nl ---------- */
   @media screen {
-    html { background: #f4f4f2; scroll-behavior: smooth; }
-    body { max-width: 900px; margin: 0 auto; padding: 36px 28px 90px; font-size: 16px; background: #fff;
-           box-shadow: 0 0 0 1px #e4e4e8; min-height: 100vh; }
-    .page { padding: 30px 0 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
-    .page:first-child { padding-top: 0; }
-    h1 { font-size: 46px; }
-    h2 { font-size: 27px; }
-    h3 { font-size: 19px; margin-top: 24px; }
-    a { color: var(--blue); }
-    pre { font-size: 13px; }
-    code, .mono { font-size: 13.5px; }
-    .toc { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 26px 0 4px; background: var(--soft); }
-    .toc ol { margin: 6px 0 0; }
-    .download a { display: inline-block; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); color: var(--ink);
-                  border-radius: 8px; padding: 6px 12px; }
-    .download a:hover { background: var(--ink); color: #fff; }
+    html { background: #eeeeee; scroll-behavior: smooth; }
+    body { max-width: 860px; margin: 0 auto 60px; padding: 0 30px 50px; font-size: 17px; line-height: 1.7; background: #fff;
+           box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+    .brand { margin: 0 -30px 24px; padding: 10px 30px 12px; }
+    .brand .logo { font-size: 30px; }
+    .page { padding: 18px 0 30px; scroll-margin-top: 12px; }
+    .page:first-of-type { padding-top: 0; }
+    h1 { font-size: 40px; margin-top: 10px; }
+    h2 { font-size: 26px; padding: 6px 12px 4px; }
+    h3 { font-size: 21px; margin-top: 26px; }
+    pre { font-size: 14px; }
+    code, .mono { font-size: 14px; }
+    .num { font-size: 34px; }
+    .step { grid-template-columns: 40px 1fr; gap: 10px; }
+    .toc { border: 1px solid var(--line); border-top: 4px solid var(--red); padding: 12px 18px; margin: 10px 0 4px; }
+    .toc ol { margin: 4px 0 0; }
+    .download a { display: inline-block; font-weight: 700; color: #fff; background: var(--red); padding: 6px 14px; }
+    .download a:hover { background: #b0003a; }
   }
   @media screen and (max-width: 720px) {
-    body { padding: 22px 16px 60px; font-size: 15px; }
-    h1 { font-size: 34px; }
+    body { padding: 0 16px 40px; font-size: 16px; }
+    .brand { margin: 0 -16px 18px; padding: 10px 16px; }
+    h1 { font-size: 32px; }
     .grid2 { grid-template-columns: 1fr !important; }
-    figure img[style*="width:80%"] { width: 100% !important; }
+    .narrow { width: 100% !important; }
   }
   @media print { .screen-only { display: none !important; } }
 </style>
@@ -86,36 +107,37 @@
 
 <!-- ============================================================ COVER -->
 <section class="page">
-  <div class="kicker">CMD Breda · tutorial voor beginners</div>
+  <div class="brand"><span class="logo">CMD<span>.</span>Breda</span><span class="sub">mm.api · Creative Technology · tutorial voor beginners</span></div>
   <h1>Data van internet<br>in je project</h1>
   <p class="lead">Haal live data op (het weer, de positie van het ruimtestation, luchtkwaliteit…) en gebruik die getallen
     voor geluid, beeld of een servo op je Arduino. Stap voor stap, zonder voorkennis.</p>
 
   <figure>
-    <svg class="fig" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" style="border:none">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d1d1f"/></marker></defs>
-      <rect x="10" y="60" width="200" height="120" rx="14" fill="#f4f4f2" stroke="#1d1d1f" stroke-width="2"/>
-      <text x="110" y="100" text-anchor="middle" font-family="Helvetica" font-size="20" font-weight="700">Web-API</text>
-      <text x="110" y="126" text-anchor="middle" font-family="Helvetica" font-size="14" fill="#5d5d63">een computer op internet</text>
-      <text x="110" y="146" text-anchor="middle" font-family="Helvetica" font-size="14" fill="#5d5d63">met actuele data</text>
-      <rect x="330" y="60" width="200" height="120" rx="14" fill="#2e2e2e"/>
-      <text x="430" y="100" text-anchor="middle" font-family="Helvetica" font-size="20" font-weight="700" fill="#fff">Jouw patch</text>
-      <text x="430" y="126" text-anchor="middle" font-family="Helvetica" font-size="14" fill="#cfcfcf">Max (route A) of</text>
-      <text x="430" y="146" text-anchor="middle" font-family="Helvetica" font-size="14" fill="#cfcfcf">de browser (route B)</text>
-      <rect x="650" y="20" width="200" height="56" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-      <text x="750" y="54" text-anchor="middle" font-family="Helvetica" font-size="17">🔊 geluid</text>
-      <rect x="650" y="92" width="200" height="56" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-      <text x="750" y="126" text-anchor="middle" font-family="Helvetica" font-size="17">🎨 beeld</text>
-      <rect x="650" y="164" width="200" height="56" rx="12" fill="#fff" stroke="#1d1d1f" stroke-width="2"/>
-      <text x="750" y="198" text-anchor="middle" font-family="Helvetica" font-size="17">⚙️ servo / led (Arduino)</text>
-      <path d="M330 95 L215 95" stroke="#1d1d1f" stroke-width="2.5" marker-end="url(#ar)"/>
-      <text x="272" y="85" text-anchor="middle" font-family="Helvetica" font-size="13">1. vraag (URL)</text>
-      <path d="M215 150 L326 150" stroke="#e5332a" stroke-width="2.5" marker-end="url(#ar)"/>
-      <text x="272" y="172" text-anchor="middle" font-family="Helvetica" font-size="13" fill="#e5332a">2. antwoord</text><text x="272" y="189" text-anchor="middle" font-family="Helvetica" font-size="13" fill="#e5332a">(JSON)</text>
-      <path d="M530 120 L646 48" stroke="#1d1d1f" stroke-width="2" marker-end="url(#ar)"/>
-      <path d="M530 120 L646 120" stroke="#1d1d1f" stroke-width="2" marker-end="url(#ar)"/>
-      <path d="M530 120 L646 192" stroke="#1d1d1f" stroke-width="2" marker-end="url(#ar)"/>
-      <text x="590" y="236" text-anchor="middle" font-family="Helvetica" font-size="13">3. getallen</text>
+    <svg class="fig" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" style="border:none" font-family="Jaldi, Helvetica, Arial, sans-serif">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#dc0046"/></marker></defs>
+      <rect x="10" y="60" width="200" height="120" fill="#f5f2f0" stroke="#222" stroke-width="2"/>
+      <text x="110" y="102" text-anchor="middle" font-size="23" font-weight="700">Web-API</text>
+      <text x="110" y="128" text-anchor="middle" font-size="16" fill="#666">een computer op internet</text>
+      <text x="110" y="148" text-anchor="middle" font-size="16" fill="#666">met actuele data</text>
+      <rect x="330" y="60" width="200" height="120" fill="#dc0046"/>
+      <text x="430" y="102" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Jouw patch</text>
+      <text x="430" y="128" text-anchor="middle" font-size="16" fill="#fff">Max (route A) of</text>
+      <text x="430" y="148" text-anchor="middle" font-size="16" fill="#fff">de browser (route B)</text>
+      <rect x="650" y="20" width="200" height="56" fill="#fff" stroke="#222" stroke-width="2"/>
+      <text x="750" y="54" text-anchor="middle" font-size="19">🔊 geluid</text>
+      <rect x="650" y="92" width="200" height="56" fill="#fff" stroke="#222" stroke-width="2"/>
+      <text x="750" y="126" text-anchor="middle" font-size="19">🎨 beeld</text>
+      <rect x="650" y="164" width="200" height="56" fill="#fff" stroke="#222" stroke-width="2"/>
+      <text x="750" y="198" text-anchor="middle" font-size="19">⚙️ servo / led (Arduino)</text>
+      <path d="M330 95 L215 95" stroke="#222" stroke-width="2.5" marker-end="url(#ar)"/>
+      <text x="272" y="85" text-anchor="middle" font-size="15">1. vraag (URL)</text>
+      <path d="M215 150 L326 150" stroke="#dc0046" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="272" y="172" text-anchor="middle" font-size="15" fill="#dc0046">2. antwoord</text><text x="272" y="189" text-anchor="middle" font-size="15" fill="#dc0046">(JSON)</text>
+      <path d="M530 120 L646 48" stroke="#222" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M530 120 L646 120" stroke="#222" stroke-width="2" marker-end="url(#ar)"/>
+      <path d="M530 120 L646 192" stroke="#222" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="590" y="238" text-anchor="middle" font-size="15">3. getallen</text>
     </svg>
   </figure>
 
@@ -145,7 +167,7 @@
     <li>Route B: <b>Google Chrome</b> of <b>Microsoft Edge</b> en <b>VS Code</b> (code.visualstudio.com)</li>
     <li>Optioneel (route A en B): een <b>Arduino</b> (bijv. Uno) met USB-kabel, een servo en/of een led met weerstand, en de <b>Arduino IDE</b></li>
   </ul>
-  <p class="footer-note" style="margin-top:14pt">Mark Meeuwenoord · CMD Breda · december 2026 · bestanden: github.com/CMD-Breda-Avans/mm.max</p>
+  <p class="footer-note" style="margin-top:12pt">Mark Meeuwenoord · CMD Breda · december 2026 · bestanden: github.com/CMD-Breda-Avans/mm.api</p>
 </section>
 
 <nav class="toc screen-only">
@@ -175,58 +197,60 @@
   <span class="k">"latitude"</span>: 16.5134,      <span class="c">← breedtegraad</span>
   <span class="k">"longitude"</span>: -42.4051,    <span class="c">← lengtegraad</span>
   <span class="k">"altitude"</span>: 415.96,      <span class="c">← hoogte in km</span>
-  <span class="k">"velocity"</span>: 27594.7,     <span class="c">← snelheid in km/u</span>
-  ...
+  <span class="k">"velocity"</span>: 27594.7,     <span class="c">← snelheid in km/u</span> ...
 }</pre>
 
-  <h3>Het belangrijkste woord: het <i>pad</i></h3>
-  <p>Elk getal in JSON heeft een naam. Die naam noemen we het <b>pad</b>. Het pad naar de hoogte van het ISS is
-    gewoon <code>altitude</code>.</p>
-  <p>Soms zit een waarde <i>in</i> een groepje. Bij het weer zit de temperatuur in het groepje <code>current</code>:</p>
+  <h3>Het belangrijkste idee: key en value</h3>
+  <p>JSON bestaat uit <b>key-value pairs</b>: een naam, de <b>key</b>, met een waarde, de <b>value</b>.
+    In <code>"altitude": 415.96</code> is <code>altitude</code> de key en <code>415.96</code> de value. Met de key vraag je de value op.</p>
+  <p>Een value kan ook zelf weer een groepje keys zijn. Bij het weer zit de temperatuur in het groepje <code>current</code>:</p>
   <pre>{
-  <span class="k">"latitude"</span>: 52.37,
   <span class="k">"current"</span>: {
-    <span class="k">"temperature_2m"</span>: 8.4      <span class="c">← pad: current.temperature_2m</span>
+    <span class="k">"temperature_2m"</span>: 8.4      <span class="c">← key current, daarin key temperature_2m</span>
   }
 }</pre>
-  <p>Dan schrijf je het pad met een <b>punt</b> ertussen: <code>current.temperature_2m</code>. Zit er een lijst in, dan
+  <p>Dan zet je de keys achter elkaar, met een <b>punt</b> ertussen: <code>current.temperature_2m</code>. Zit er een lijst in, dan
     gebruik je een nummer, beginnend bij 0: <code>features[0].properties.mag</code>.</p>
 
-  <div class="tip"><b>Onthoud</b>Je hoeft niet te weten hoe de JSON eruitziet. In beide routes kun je <b>alle paden laten zien</b>
-    en kies je er een uit. Je typt alleen het pad dat je nodig hebt.</div>
+  <div class="tip"><b>Punt of dubbele dubbele punt?</b>De reader in route A en de webpagina van route B schrijven keys in een groepje met een punt:
+    <code>current.temperature_2m</code>. Het Max-object <code>[dict]</code> gebruikt twee dubbele punten: <code>current::temperature_2m</code>.
+    Dat zie je in mm.issAPI (hoofdstuk 3b): <code>body::iss_position::longitude</code>. Zelfde idee, andere schrijfwijze.</div>
+  <p><b>Onthoud:</b> je hoeft niet te weten hoe de JSON eruitziet. In beide routes kun je <b>alle keys laten zien</b>
+    en kies je er een uit.</p>
 
   <h3>Netjes blijven: niet te vaak vragen</h3>
   <p>Een API is gratis, maar niet onbeperkt. Vraag niet vaker dan nodig: elke 5 seconden is voor het ISS prima, voor het
     weer is elke minuut al genoeg (het weer verandert niet zo snel). Vraag je te vaak, dan kan de API je (tijdelijk) blokkeren.</p>
 
-  <div class="warn"><b>API-sleutels (keys)</b>Sommige API's vragen een persoonlijke sleutel. Die zet je <b>nooit</b> in een patch
-    of pagina die je deelt of op GitHub zet: iedereen kan hem dan gebruiken. In deze tutorial gebruiken we alleen API's zonder sleutel.</div>
+  <div class="warn"><b>Een API-key is iets anders</b>Een key in JSON is gewoon een naam. Een <b>API-key</b> is een geheime, persoonlijke code
+    die sommige API's vragen. Die zet je <b>nooit</b> in een patch of pagina die je deelt of op GitHub zet. Deze tutorial gebruikt alleen API's zonder API-key.</div>
 </section>
 
 <!-- ============================================================ 2 DOWNLOAD -->
 <section class="page" id="downloaden">
   <h2>2 · De bestanden downloaden</h2>
-  <div class="step"><div class="num">1</div><div>Ga naar <b>github.com/CMD-Breda-Avans/mm.max</b>.</div></div>
+  <div class="step"><div class="num">1</div><div>Ga naar <b>github.com/CMD-Breda-Avans/mm.api</b>.</div></div>
   <div class="step"><div class="num">2</div><div>Klik op de groene knop <b>Code</b> en daarna op <b>Download ZIP</b>.</div></div>
   <div class="step"><div class="num">3</div><div><b>Pak het ZIP-bestand uit</b> (dubbelklik op Mac; op Windows: rechtsklik → <i>Alles uitpakken</i>).
     Werk nooit vanuit de ZIP zelf: dan kan Max of VS Code bestanden niet vinden.</div></div>
-  <div class="step"><div class="num">4</div><div>Zet de uitgepakte map <code>mm.max-main</code> op een vaste plek, bijvoorbeeld in <i>Documenten</i>.</div></div>
+  <div class="step"><div class="num">4</div><div>Zet de uitgepakte map <code>mm.api-main</code> op een vaste plek, bijvoorbeeld in <i>Documenten</i>.</div></div>
 
   <p>Dit zijn de mappen die je nodig hebt:</p>
-  <pre>mm.max-main/
-└─ apis/
-   └─ mm.APIs/
-      ├─ mm.v8_simple_starter/          <span class="c">← route A (Max)</span>
-      │   ├─ mm.v8_simple_starter_NL.maxpat   <span class="c">← Nederlands</span>
-      │   └─ mm.v8_simple_starter.maxpat      <span class="c">← English</span>
-      ├─ mm.web_API/                    <span class="c">← route B (browser)</span>
-      │   ├─ index_nl.html               <span class="c">← Nederlands</span>
-      │   ├─ index.html                  <span class="c">← English</span>
-      │   ├─ presets.js                  <span class="c">← de lijst met API's</span>
-      │   └─ put_this_on-your_arduino/   <span class="c">← sketch voor je Arduino</span>
-      └─ ... (andere patches, zie hoofdstuk 6)</pre>
+  <pre>mm.api-main/
+├─ mm.APIs/
+│  ├─ mm.v8_simple_starter/          <span class="c">← route A (Max)</span>
+│  │   ├─ mm.v8_simple_starter_NL.maxpat   <span class="c">← Nederlands</span>
+│  │   └─ mm.v8_simple_starter.maxpat      <span class="c">← English</span>
+│  ├─ mm.issAPI/                     <span class="c">← route A + Arduino (hoofdstuk 3b)</span>
+│  ├─ mm.web_API/                    <span class="c">← route B (browser)</span>
+│  │   ├─ index_nl.html               <span class="c">← Nederlands</span>
+│  │   ├─ index.html                  <span class="c">← English</span>
+│  │   ├─ presets.js                  <span class="c">← de lijst met API's</span>
+│  │   └─ put_this_on-your_arduino/   <span class="c">← sketch voor je Arduino</span>
+│  └─ ... (andere patches, zie hoofdstuk 6)
+└─ tutorial/                         <span class="c">← deze tutorial</span></pre>
 
-  <div class="tip"><b>Ken je Git al?</b>Dan kun je ook <code>git clone https://github.com/CMD-Breda-Avans/mm.max.git</code> gebruiken.
+  <div class="tip"><b>Ken je Git al?</b>Dan kun je ook <code>git clone https://github.com/CMD-Breda-Avans/mm.api.git</code> gebruiken.
     Dat hoeft niet: de ZIP is genoeg.</div>
 
   <h3>Max: twee standen</h3>
@@ -247,27 +271,38 @@
   <div class="step"><div class="num">1</div><div><b>Check je Max-versie.</b> Mac: menu <i>Max → About Max</i>. Windows: <i>Help → About Max</i>.
     Je hebt <b>9.2 of hoger</b> nodig. Is hij ouder? Download de nieuwste versie op cycling74.com.</div></div>
   <div class="step"><div class="num">2</div><div><b>Open de patch:</b> dubbelklik op
-    <code>mm.v8_simple_starter_NL.maxpat</code> (in <code>apis/mm.APIs/mm.v8_simple_starter/</code>).</div></div>
+    <code>mm.v8_simple_starter_NL.maxpat</code> (in <code>mm.APIs/mm.v8_simple_starter/</code>).</div></div>
   <div class="step"><div class="num">3</div><div><b>Zet de patch op slot</b> met <span class="kbd">⌘ E</span> / <span class="kbd">Ctrl E</span>.</div></div>
 
-  <p>De patch heeft vier delen. Je leest hem van links naar rechts:</p>
   <figure>
-    <img src="img/patch_overview.svg" alt="overzicht van de patch">
-    <figcaption>De hele patch. <b>1</b> ophalen · <b>1b</b> hetzelfde zonder code (met [maxurl]) · <b>2</b> de dict bekijken ·
-      <b>3</b> van dict naar getallen. Voor jou zijn <b>1</b> en <b>3</b> het belangrijkst.</figcaption>
+    <img src="img/starter_overview.png" alt="de patch mm.v8_simple_starter_NL in Max">
+    <figcaption>Zo ziet de patch eruit als je hem opent (en één keer op het ISS-bericht hebt geklikt). Deel 3 staat rechts: scroll naar rechts.</figcaption>
   </figure>
-
-  <div class="tip"><b>Wat gebeurt er, in één zin?</b>Deel 1 vraagt de data op en zet het antwoord in een <b>dict</b>
-    (een bakje voor JSON in Max). Deel 3 haalt elke waarde uit dat bakje en geeft hem door als gewoon Max-bericht, bijvoorbeeld
-    <code>latitude 16.51</code>. Met <code>[route]</code> pak je de waardes die je wilt.</div>
-
+  <p>De patch heeft vier delen. Je leest hem van links naar rechts:</p>
+  <table>
+    <tr><th style="width:17%">Deel</th><th>Wat doet het?</th></tr>
+    <tr><td><b>1 · Ophalen</b></td><td>Vraagt de data op bij de API en zet het antwoord in een <b>dict</b> (een bakje voor JSON in Max).</td></tr>
+    <tr><td><b>1b · [maxurl]</b></td><td>Doet hetzelfde als deel 1, maar dan zonder code, met het Max-object <code>[maxurl]</code>.</td></tr>
+    <tr><td><b>2 · De dict</b></td><td>Laat zien wat er in de dict zit: alle keys en values.</td></tr>
+    <tr><td><b>3 · Dict → Max-data</b></td><td>Haalt elke value uit de dict en geeft hem door als gewoon Max-bericht, bijvoorbeeld
+      <code>latitude 16.51</code>. Met <code>[route]</code> pak je de keys die je wilt.</td></tr>
+  </table>
+  <div class="tip"><b>Waar begin je?</b>Voor data in je project heb je alleen <b>deel 1 en deel 3</b> nodig. Deel 1b en 2 helpen je om te
+    begrijpen wat er gebeurt. Lees ze, maar je hoeft er niets aan te veranderen.</div>
   <p class="small">Tip: de patch is breed. Scroll naar rechts, of zoom uit met <span class="kbd">⌘ −</span> / <span class="kbd">Ctrl −</span>.</p>
 </section>
 
 <section class="page">
   <h3 style="margin-top:0">Deel 1 · Ophalen</h3>
-  <figure>
-    <img src="img/patch_fetch.svg" alt="deel 1 van de patch: ophalen">
+  <figure class="shot">
+    <img src="img/starter_1_fetch.png" alt="deel 1 van de patch: ophalen">
+    <div class="c" style="left:1.6%; top:10.2%">A</div>
+    <div class="c" style="left:3.2%; top:24%">B</div>
+    <div class="c" style="left:1.6%; top:30%">C</div>
+    <div class="c" style="left:19.8%; top:72.3%">D</div>
+    <div class="c" style="left:50%; top:88.3%">E</div>
+    <div class="c" style="left:95.5%; top:80.5%">F</div>
+    <div class="c" style="left:92.5%; top:27.6%">G</div>
   </figure>
   <table class="legend">
     <tr><td><span class="dot">A</span></td><td><b>Klik op een <code>get …</code>-bericht.</b> Bovenste: de positie van het ISS. Onderste: het weer in Amsterdam.
@@ -277,55 +312,105 @@
       <code>[dict api_data_nl]</code>. <i>Je hoeft hier niets aan te veranderen.</i></td></tr>
     <tr><td><span class="dot">D</span></td><td><code>[s to_parser_nl]</code> <b>stuurt</b> de dict draadloos door naar deel 3. Daar staat
       <code>[r to_parser_nl]</code> die hem <b>ontvangt</b>. Zelfde naam = verbonden.</td></tr>
-    <tr><td><span class="dot">E</span></td><td>Hier zie je <b>het antwoord</b> van de API: alle namen en waardes.</td></tr>
+    <tr><td><span class="dot">E</span></td><td>Hier zie je <b>het antwoord</b> van de API: alle keys met hun value.</td></tr>
     <tr><td><span class="dot">F</span></td><td><b>Status.</b> <code>status 200</code> = gelukt. Zie je <code>fout …</code>? Kijk dan bij Problemen (hoofdstuk 5).</td></tr>
+    <tr><td><span class="dot">G</span></td><td><code>[v8 @embed 1]</code>: precies dezelfde code, maar dan in een gewoon object. Dubbelklik erop (op slot) om de code te zien.</td></tr>
   </table>
-  <p class="small">Rechts staat ook een <code>[v8 @embed 1]</code>: dat is precies dezelfde code, maar dan in een gewoon object.
-    Dubbelklik erop (in de op-slot-stand) om de code te zien.</p>
+</section>
+
+<section class="page">
+  <h3 style="margin-top:0">Deel 1b · Hetzelfde, maar met [maxurl]</h3>
+  <div class="grid2" style="grid-template-columns: 0.8fr 1.2fr; align-items:start">
+    <figure class="shot" style="margin-top:0">
+      <img src="img/starter_1b_maxurl.png" alt="deel 1b van de patch: maxurl">
+      <div class="c" style="left:66%; top:18%">A</div>
+      <div class="c" style="left:45%; top:34.5%">B</div>
+      <div class="c" style="left:21%; top:41.5%">C</div>
+      <div class="c" style="left:36.5%; top:50.3%">D</div>
+      <div class="c" style="left:39.5%; top:62.8%">E</div>
+      <div class="c" style="left:96%; top:84%">F</div>
+    </figure>
+    <table class="legend" style="margin-top:0">
+      <tr><td><span class="dot">A</span></td><td>Het <b>verzoek</b>. <code>clear</code> maakt het leeg, <code>set url …</code> zet het adres,
+        <code>set parse_type json</code> zegt dat het antwoord JSON is, <code>bang</code> = verstuur. Klik erop.</td></tr>
+      <tr><td><span class="dot">B</span></td><td>Het verzoek is zelf ook een dict, met de keys <code>url</code> en <code>parse_type</code>.</td></tr>
+      <tr><td><span class="dot">C</span></td><td><code>[maxurl]</code> haalt de URL op. Hij geeft een dict terug met onder andere de keys
+        <code>body</code> (het antwoord: de JSON), <code>status</code> en <code>header</code>.</td></tr>
+      <tr><td><span class="dot">D</span></td><td><code>[dict.unpack body:]</code> pakt alleen de value van de key <code>body</code>: de JSON.</td></tr>
+      <tr><td><span class="dot">E</span></td><td>Stuurt de JSON naar deel 3, net als in deel 1. De reader werkt dus met allebei.</td></tr>
+      <tr><td><span class="dot">F</span></td><td>Het antwoord, net als bij deel 1.</td></tr>
+    </table>
+  </div>
+  <p class="small">Welke kies je? Allebei goed. <code>[maxurl]</code> is handig als je geen code wilt lezen; de fetcher van deel 1 kun je zelf uitbreiden met JavaScript.</p>
+</section>
+
+<section class="page">
+  <h3 style="margin-top:0">Deel 2 · Wat zit er in de dict?</h3>
+  <div class="grid2" style="grid-template-columns: 0.7fr 1.3fr; align-items:start">
+    <figure class="shot" style="margin-top:0">
+      <img src="img/starter_2_dict.png" alt="deel 2 van de patch: de dict">
+      <div class="c" style="left:11.2%; top:16%">A</div>
+      <div class="c" style="left:38.6%; top:28.1%">B</div>
+      <div class="c" style="left:72.4%; top:40.3%">C</div>
+      <div class="c" style="left:70%; top:48.9%">D</div>
+      <div class="c" style="left:95.8%; top:75.7%">E</div>
+    </figure>
+    <div>
+      <table class="legend" style="margin-top:0">
+        <tr><td><span class="dot">B</span></td><td><code>[dict api_data_nl]</code>: hier schrijft de fetcher van deel 1 het antwoord in. Elke <code>[dict]</code> met
+          dezelfde naam deelt dezelfde data, dus deze dict ziet wat deel 1 heeft opgehaald.</td></tr>
+        <tr><td><span class="dot">A</span></td><td><b>Klik op de knop</b>: de dict stuurt zijn inhoud door.</td></tr>
+        <tr><td><span class="dot">C</span></td><td><code>[dict.unpack latitude: longitude:]</code> pakt twee keys direct uit de dict, zonder reader.
+          Elke key krijgt een eigen uitgang.</td></tr>
+        <tr><td><span class="dot">D</span></td><td>De values van die twee keys.</td></tr>
+        <tr><td><span class="dot">E</span></td><td>De hele dict, om in te bladeren.</td></tr>
+      </table>
+      <p><b>Dubbelklik</b> (op slot) op <code>[dict api_data_nl]</code> <span class="dot">B</span>: je ziet de JSON in de <i>Dictionary Editor</i>.
+        Links van de dubbele punt staat de <b>key</b>, rechts de <b>value</b>.</p>
+    </div>
+  </div>
+  <figure style="width:70%" class="narrow">
+    <img src="img/dict_editor.png" alt="de Dictionary Editor met de JSON van het ISS">
+    <figcaption>De Dictionary Editor na een dubbelklik: elke regel is een key-value pair.</figcaption>
+  </figure>
+  <p class="small">Waarom dan nog deel 3? <code>[dict.unpack]</code> is handig als je precies weet welke keys je wilt.
+    De reader in deel 3 laat <i>alle</i> keys zien, ook die in een groepje. Daarmee vind je ze.</p>
 </section>
 
 <section class="page">
   <h3 style="margin-top:0">Deel 3 · Van dict naar getallen</h3>
-  <figure>
-    <img src="img/patch_reader.svg" alt="deel 3 van de patch: de reader en route" style="width:80%">
-  </figure>
-  <table class="legend">
-    <tr><td><span class="dot">A</span></td><td><code>[r to_parser_nl]</code> <b>ontvangt</b> de dict uit deel 1.</td></tr>
-    <tr><td><span class="dot">B</span></td><td>De <b>reader</b>: hij loopt door de hele dict en stuurt elke waarde uit als <code>&lt;pad&gt; &lt;waarde&gt;</code>,
-      bijvoorbeeld <code>latitude 16.51</code> of <code>current.temperature_2m 8.4</code>. Ook hier hoef je niets te veranderen.</td></tr>
-    <tr><td><span class="dot">C</span></td><td><code>[route …]</code> <b>kiest</b> welke paden je wilt hebben. Elk pad krijgt een eigen uitgang (outlet).
-      <b>Dit is het object dat jij aanpast.</b></td></tr>
-    <tr><td><span class="dot">D</span></td><td>De <b>getallen</b>! Vanaf hier is het gewoon Max: verbind ze met wat je wilt.</td></tr>
-    <tr><td><span class="dot">E</span></td><td><b>print aan</b> = elk pad met zijn waarde verschijnt in de Max Console. Zo vind je de paden van een nieuwe API.</td></tr>
-    <tr><td><span class="dot">F</span></td><td><code>[print api]</code> schrijft naar de <b>Max Console</b>.</td></tr>
-  </table>
+  <div class="grid2" style="grid-template-columns: 1.1fr 0.9fr; align-items:start">
+    <figure class="shot" style="margin-top:0">
+      <img src="img/starter_3_reader.png" alt="deel 3 van de patch: de reader en route">
+      <div class="c" style="left:22%; top:10.4%">A</div>
+      <div class="c" style="left:2%; top:25.6%">B</div>
+      <div class="c" style="left:75%; top:62%">C</div>
+      <div class="c" style="left:53%; top:74%">D</div>
+      <div class="c" style="left:14.5%; top:92.6%">E</div>
+    </figure>
+    <table class="legend" style="margin-top:0">
+      <tr><td><span class="dot">A</span></td><td><code>[r to_parser_nl]</code> <b>ontvangt</b> de dict uit deel 1 (of 1b).</td></tr>
+      <tr><td><span class="dot">B</span></td><td>De <b>reader</b>: hij loopt door de hele dict en stuurt elke value uit als <code>&lt;key&gt; &lt;value&gt;</code>,
+        bijvoorbeeld <code>latitude 16.51</code> of <code>current.temperature_2m 8.4</code>. Ook hier hoef je niets te veranderen.</td></tr>
+      <tr><td><span class="dot">C</span></td><td><code>[route …]</code> <b>kiest</b> welke keys je wilt hebben. Elke key krijgt een eigen uitgang (outlet).
+        <b>Dit is het object dat jij aanpast.</b></td></tr>
+      <tr><td><span class="dot">D</span></td><td>De <b>getallen</b>! Vanaf hier is het gewoon Max: verbind ze met wat je wilt.</td></tr>
+      <tr><td><span class="dot">E</span></td><td><b>print aan</b> = elke key met zijn value verschijnt via <code>[print api]</code> in de Max Console.
+        Zo vind je de keys van een nieuwe API.</td></tr>
+    </table>
+  </div>
 
-  <h3>Paden vinden in de Max Console</h3>
-  <div class="grid2" style="grid-template-columns: 1.05fr 1fr; align-items:start">
+  <h3>Keys vinden in de Max Console</h3>
+  <div class="grid2" style="grid-template-columns: 1fr 1fr; align-items:start">
     <figure style="margin:0">
-      <svg class="fig" viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg">
-        <rect width="420" height="210" fill="#2b2b2b"/>
-        <rect width="420" height="28" fill="#3c3c3c"/>
-        <text x="12" y="19" font-family="Helvetica" font-size="13" font-weight="700" fill="#eee">Max Console</text>
-        <g font-family="Menlo, monospace" font-size="12" fill="#e6e6e6">
-          <text x="12" y="52">api: name iss</text>
-          <text x="12" y="72">api: id 25544</text>
-          <text x="12" y="92">api: latitude 16.5134</text>
-          <text x="12" y="112">api: longitude -42.4051</text>
-          <text x="12" y="132">api: altitude 415.9559</text>
-          <text x="12" y="152">api: velocity 27594.7016</text>
-          <text x="12" y="172">api: visibility daylight</text>
-          <text x="12" y="192">api: units kilometers</text>
-        </g>
-        <rect x="8" y="118" width="236" height="20" rx="3" fill="none" stroke="#e5332a" stroke-width="2"/>
-      </svg>
-      <figcaption>Na <b>print aan</b> en één keer ophalen. Het eerste woord na <code>api:</code> is het pad.</figcaption>
+      <img src="img/max_console.png" alt="de Max Console met alle keys en values">
+      <figcaption>Na <b>print aan</b> en één keer ophalen. Na <code>api •</code> staat eerst de key, dan de value.</figcaption>
     </figure>
     <div>
       <div class="step"><div class="num">1</div><div>Zet de toggle bij <b>print</b> aan <span class="dot">E</span>.</div></div>
       <div class="step"><div class="num">2</div><div>Open de Max Console: <span class="kbd">⌘ ⇧ M</span> / <span class="kbd">Ctrl ⇧ M</span>
         (of menu <i>Window → Max Console</i>).</div></div>
-      <div class="step"><div class="num">3</div><div>Klik op een <code>get …</code>-bericht. Je ziet alle paden met hun waarde.</div></div>
+      <div class="step"><div class="num">3</div><div>Klik op een <code>get …</code>-bericht. Je ziet alle keys met hun value.</div></div>
       <div class="step"><div class="num">4</div><div>Zet print weer uit, anders loopt je console vol.</div></div>
     </div>
   </div>
@@ -333,14 +418,14 @@
 
 <section class="page">
   <h3 style="margin-top:0">Zelf aanpassen: [route] veranderen</h3>
-  <p>Stel: je wilt ook de <b>snelheid</b> van het ISS (<code>velocity</code>).</p>
+  <p>Stel: je wilt ook de <b>snelheid</b> van het ISS (de key <code>velocity</code>).</p>
   <div class="step"><div class="num">1</div><div>Zet de patch op <b>bewerken</b> (<span class="kbd">⌘ E</span> / <span class="kbd">Ctrl E</span>).</div></div>
-  <div class="step"><div class="num">2</div><div><b>Dubbelklik</b> in het <code>[route …]</code>-object en typ het pad erbij, met een spatie ervoor:<br>
+  <div class="step"><div class="num">2</div><div><b>Dubbelklik</b> in het <code>[route …]</code>-object en typ de key erbij, met een spatie ervoor:<br>
     <code>route latitude longitude altitude current.temperature_2m velocity</code></div></div>
   <div class="step"><div class="num">3</div><div>Klik ergens naast het object. <code>[route]</code> heeft nu een <b>extra uitgang</b>.</div></div>
   <div class="step"><div class="num">4</div><div>Maak een getal-box: druk <span class="kbd">F</span> (float number) en klik in de patch. Trek een kabel van de nieuwe uitgang naar de getal-box.</div></div>
   <div class="step"><div class="num">5</div><div>Zet de patch weer <b>op slot</b> en klik op <code>get …</code>. Je ziet de snelheid.</div></div>
-  <div class="tip"><b>Let op de volgorde</b>De eerste naam in <code>[route]</code> komt uit de eerste (meest linkse) uitgang, de tweede naam uit de tweede, enzovoort.
+  <div class="tip"><b>Let op de volgorde</b>De eerste key in <code>[route]</code> komt uit de eerste (meest linkse) uitgang, de tweede key uit de tweede, enzovoort.
     De laatste uitgang (helemaal rechts) geeft alles wat <i>niet</i> past.</div>
 
   <h3>Opdracht 1 · Het weer in Breda</h3>
@@ -351,7 +436,7 @@
     <li>Op slot zetten, klikken. Klopt de temperatuur met wat je buiten ziet?</li>
   </ol>
   <p class="small">Meer weerdata? Zet achter <code>current=</code> meer namen, met komma's: <code>current=temperature_2m,wind_speed_10m,cloud_cover</code>.
-    Vergeet niet ze ook in <code>[route]</code> te zetten: <code>current.wind_speed_10m</code>, enzovoort.</p>
+    Vergeet niet de keys ook in <code>[route]</code> te zetten: <code>current.wind_speed_10m</code>, enzovoort.</p>
 
   <h3>Opdracht 2 · Maak er iets mee</h3>
   <p>De getallen hebben hun eigen bereik: temperatuur misschien -5 tot 35, de breedtegraad van het ISS -52 tot 52.
@@ -360,30 +445,36 @@
 <span class="k">[scale -5 35 0 255]</span>     <span class="c">← temperatuur → 0..255 (kleur, helderheid, led)</span></pre>
   <p>Verbind bijvoorbeeld de breedtegraad via <code>[scale]</code> met een <code>[cycle~]</code>: je hoort het ruimtestation
     langzaam van toon veranderen terwijl het om de aarde draait.</p>
-
-  <div class="box"><b>Deel 1b en 2</b> &nbsp;<span class="small">(extra, niet nodig om te beginnen)</span><br>
-    Deel <b>1b</b> doet hetzelfde als deel 1, maar dan zonder code, met het Max-object <code>[maxurl]</code>. Deel <b>2</b> laat
-    zien wat er in de dict zit: klik op de knop. Kijk hier pas als deel 1 en 3 werken.</div>
 </section>
 
 <!-- ============================================================ 3b ROUTE A + ARDUINO -->
 <section class="page" id="route-a-arduino">
   <h2>3b · Route A: van data naar je Arduino (mm.issAPI)</h2>
   <p>Getallen in Max zijn leuk, maar nog leuker als er iets <b>beweegt</b>. In dit deel stuur je de positie van het ruimtestation
-    naar een <b>servo</b> op je Arduino. We gebruiken de patch <code>mm.issAPI.maxpat</code> (in <code>apis/mm.APIs/mm.issAPI/</code>).
+    naar een <b>servo</b> op je Arduino. We gebruiken de patch <code>mm.issAPI.maxpat</code> (in <code>mm.APIs/mm.issAPI/</code>).
     Je hebt Max 9 of nieuwer nodig.</p>
-  <figure>
-    <img src="img/iss_patch.svg" alt="de patch mm.issAPI">
+  <figure class="shot">
+    <img src="img/iss_patch.png" alt="de patch mm.issAPI in Max">
+    <div class="c" style="left:6.6%; top:38.1%">A</div>
+    <div class="c" style="left:4%; top:19.4%">B</div>
+    <div class="c" style="left:23.6%; top:86.8%">C</div>
+    <div class="c" style="left:54.3%; top:11.5%">D</div>
+    <div class="c" style="left:65.9%; top:15.6%">E</div>
+    <div class="c" style="left:76.3%; top:18.7%">F</div>
+    <div class="c" style="left:96.4%; top:20.4%">G</div>
+    <div class="c" style="left:45.3%; top:25.3%">H</div>
   </figure>
   <table class="legend">
-    <tr><td><span class="dot">A</span></td><td><b>Toggle aan</b> = elke 3 seconden de positie van het ISS ophalen (met <code>[maxurl]</code>, van open-notify.org).</td></tr>
-    <tr><td><span class="dot">B</span></td><td>De <b>lengtegraad</b> (links) en <b>breedtegraad</b> (rechts) van het ISS.</td></tr>
-    <tr><td><span class="dot">C</span></td><td><b>Toggle aan</b> = de lengtegraad gaat door naar de Arduino. Uit = de servo krijgt niets.</td></tr>
-    <tr><td><span class="dot">D</span></td><td>Het getal dat naar <b>pin 6</b> gaat.</td></tr>
-    <tr><td><span class="dot">E</span></td><td><b>Testknoppen</b>: klik op <code>90</code> of <code>30</code> om de servo naar 90° of 30° te sturen.</td></tr>
-    <tr><td><span class="dot">F</span></td><td><b>Toggle</b> voor <b>pin 13</b>: de ingebouwde led op je Arduino (gemarkeerd met <b>L</b>). Handig om de verbinding te testen.</td></tr>
-    <tr><td><span class="dot">G</span></td><td>De <b>Arduino-module</b>. Hij praat met de Arduino. Elke ingang bovenaan hoort bij een pin: van links naar rechts pin 2 t/m 13.</td></tr>
+    <tr><td><span class="dot">A</span></td><td>De URL van de API (open-notify.org). <b>Klik er één keer op</b>: zo weet de patch waar hij de data moet halen.</td></tr>
+    <tr><td><span class="dot">B</span></td><td><b>Toggle aan</b> = elke 3 seconden de positie van het ISS ophalen (met <code>[maxurl]</code>).</td></tr>
+    <tr><td><span class="dot">C</span></td><td>De <b>lengtegraad</b> (links) en <b>breedtegraad</b> (rechts) van het ISS.</td></tr>
+    <tr><td><span class="dot">D</span></td><td><b>Toggle aan</b> = de lengtegraad gaat door naar de Arduino. Uit = de servo krijgt niets.</td></tr>
+    <tr><td><span class="dot">E</span></td><td>Het getal dat naar <b>pin 6</b> gaat.</td></tr>
+    <tr><td><span class="dot">F</span></td><td><b>Testknoppen</b>: klik op <code>90</code> of <code>30</code> om de servo naar 90° of 30° te sturen.</td></tr>
+    <tr><td><span class="dot">G</span></td><td><b>Toggle</b> voor <b>pin 13</b>: de ingebouwde led op je Arduino (gemarkeerd met <b>L</b>). Handig om de verbinding te testen.</td></tr>
+    <tr><td><span class="dot">H</span></td><td>De <b>Arduino-module</b>. Hij praat met de Arduino. Elke ingang bovenaan hoort bij een pin: van links naar rechts pin 2 t/m 13.</td></tr>
   </table>
+  <p class="small">In de afbeelding draait de patch: je ziet echte data, en pin 6 staat al op <b>Servo</b>.</p>
 </section>
 
 <section class="page">
@@ -413,21 +504,21 @@
   <div class="step"><div class="num">2</div><div><b>Servo aansluiten</b> (USB-kabel los!): oranje/geel → <b>pin 6</b> · rood → <b>5V</b> · bruin/zwart → <b>GND</b>.</div></div>
   <div class="step"><div class="num">3</div><div>Sluit de Arduino aan, open <code>mm.issAPI.maxpat</code> en zet de patch <b>op slot</b>.</div></div>
   <div class="step"><div class="num">4</div><div>Kies je Arduino in het <b>poortmenu</b> <span class="dot">1</span> en klik op <b>SYSTEM ON / OFF</b> <span class="dot">2</span>.</div></div>
-  <div class="step"><div class="num">5</div><div><b>Test de verbinding:</b> klik op toggle <span class="dot">F</span>. Gaat de led <b>L</b> op de Arduino aan? Dan werkt het.</div></div>
-  <div class="step"><div class="num">6</div><div>Zet <b>pin 6 op Servo</b> <span class="dot">3</span> en klik op <code>90</code> en <code>30</code> <span class="dot">E</span>. De servo draait.</div></div>
-  <div class="step"><div class="num">7</div><div>Zet toggle <span class="dot">A</span> aan (data ophalen) en toggle <span class="dot">C</span> aan (data naar de servo).</div></div>
+  <div class="step"><div class="num">5</div><div><b>Test de verbinding:</b> klik op toggle <span class="dot">G</span>. Gaat de led <b>L</b> op de Arduino aan? Dan werkt het.</div></div>
+  <div class="step"><div class="num">6</div><div>Zet <b>pin 6 op Servo</b> <span class="dot">3</span> en klik op <code>90</code> en <code>30</code> <span class="dot">F</span>. De servo draait.</div></div>
+  <div class="step"><div class="num">7</div><div>Klik op de URL <span class="dot">A</span>, zet toggle <span class="dot">B</span> aan (data ophalen) en toggle <span class="dot">D</span> aan (data naar de servo).</div></div>
 </section>
 
 <section class="page">
   <h3 style="margin-top:0">De servo blijft op 0 staan? Dan heb je een <code>[scale]</code> nodig</h3>
-  <p>Kijk naar de lengtegraad bij <span class="dot">B</span>: die loopt van <b>-180 tot 180</b>. Een servo kan alleen van <b>0 tot 180</b>.
-    Alles onder 0 wordt gewoon 0. Staat het ISS boven de westkant van de wereld (zoals in de afbeelding: -155), dan doet je servo dus niets.</p>
+  <p>Kijk naar de lengtegraad bij <span class="dot">C</span>: die loopt van <b>-180 tot 180</b>. Een servo kan alleen van <b>0 tot 180</b>.
+    Alles onder 0 wordt gewoon 0. Staat het ISS boven de westkant van de wereld (een negatieve lengtegraad), dan doet je servo dus niets.</p>
   <p>De oplossing is het belangrijkste trucje als je data aan iets fysieks koppelt: <b>omrekenen</b> met <code>[scale]</code>.</p>
   <pre><span class="k">[scale -180. 180. 0 180]</span>   <span class="c">← van: -180..180   naar: 0..180</span></pre>
   <div class="step"><div class="num">1</div><div>Zet de patch op <b>bewerken</b> (<span class="kbd">⌘ E</span> / <span class="kbd">Ctrl E</span>).</div></div>
-  <div class="step"><div class="num">2</div><div>Klik op de kabel van de lengtegraad <span class="dot">B</span> naar <code>[gate 1 0]</code> en druk op <span class="kbd">Backspace</span>.</div></div>
+  <div class="step"><div class="num">2</div><div>Klik op de kabel van de lengtegraad <span class="dot">C</span> naar <code>[gate 1 0]</code> en druk op <span class="kbd">Backspace</span>.</div></div>
   <div class="step"><div class="num">3</div><div>Druk <span class="kbd">N</span> (nieuw object), klik in de patch en typ <code>scale -180. 180. 0 180</code>.</div></div>
-  <div class="step"><div class="num">4</div><div>Verbind: lengtegraad <span class="dot">B</span> → <code>[scale]</code> → de <b>rechter</b> ingang van <code>[gate 1 0]</code>.</div></div>
+  <div class="step"><div class="num">4</div><div>Verbind: lengtegraad <span class="dot">C</span> → <code>[scale]</code> → de <b>rechter</b> ingang van <code>[gate 1 0]</code>.</div></div>
   <div class="step"><div class="num">5</div><div>Op slot zetten. Nu staat de servo op 0° bij -180 (helemaal west), op 90° bij 0 (Greenwich) en op 180° bij 180 (helemaal oost).</div></div>
   <p class="small">De punt in <code>-180.</code> en <code>180.</code> maakt er een kommagetal (float) van, zodat <code>[scale]</code> nauwkeurig rekent.</p>
 
@@ -468,14 +559,12 @@
 
   <div class="tip"><b>Geen VS Code?</b>Heb je Python, open dan een terminal in de map <code>mm.web_API</code> en typ
     <code>python3 -m http.server 8000</code>. Ga daarna naar <code>http://localhost:8000/index_nl.html</code>.</div>
-
-
 </section>
 
 <section class="page">
   <h3 style="margin-top:0">Stap voor stap: de pagina werkt van 1 naar 5</h3>
   <div class="grid2" style="grid-template-columns: 0.95fr 1.05fr; align-items:start">
-  <figure class="shot">
+  <figure class="shot" style="margin-top:0">
     <img src="img/web_full.png" alt="de webpagina mm.web_API">
     <div class="c" style="left:1.6%; top:10.5%">1</div>
     <div class="c" style="left:50.4%; top:10.5%">2</div>
@@ -484,14 +573,14 @@
     <div class="c" style="left:1.6%; top:67%">5</div>
     <figcaption>De pagina na een klik op <b>weather</b>: echte data.</figcaption>
   </figure>
-  <table class="legend">
+  <table class="legend" style="margin-top:0">
     <tr><td><span class="dot">1</span></td><td><b>Kies een API.</b> Klik op een knop: <i>weather</i> (weer), <i>air</i> (luchtkwaliteit), <i>energy</i>
       (stroommix in het VK), <i>iss</i> (ruimtestation), <i>bitcoin</i> of <i>quakes</i> (aardbevingen). Of plak een eigen adres en klik <b>gebruik</b>.</td></tr>
     <tr><td><span class="dot">2</span></td><td><b>Ophalen.</b> Na een klik op een knop gebeurt dat meteen, en daarna automatisch elke paar seconden.
       Onder de knop zie je <code>ok · HTTP 200</code> als het gelukt is.</td></tr>
-    <tr><td><span class="dot">3</span></td><td><b>Data bekijken.</b> Kies een pad in het menu en je ziet de waarde. Klik op <b>1–4</b> om dat pad op een kanaal te zetten.
-      Onder <i>de volledige JSON</i> zie je alles.</td></tr>
-    <tr><td><span class="dot">4</span></td><td><b>Kanalen.</b> Elk kanaal zet een waarde om naar <b>0..255</b> (zie hieronder) en kiest wat de Arduino ermee doet.</td></tr>
+    <tr><td><span class="dot">3</span></td><td><b>Data bekijken.</b> Kies een key in het menu en je ziet de value.
+      Klik op <b>1–4</b> om die key op een kanaal te zetten. Onder <i>de volledige JSON</i> zie je alles.</td></tr>
+    <tr><td><span class="dot">4</span></td><td><b>Kanalen.</b> Elk kanaal zet een value om naar <b>0..255</b> (zie hieronder) en kiest wat de Arduino ermee doet.</td></tr>
     <tr><td><span class="dot">5</span></td><td><b>Arduino.</b> Verbinden via USB, zie de volgende pagina. Zonder Arduino werken stap 1–4 ook gewoon.</td></tr>
   </table>
   </div>
@@ -500,12 +589,12 @@
   <div class="grid2" style="grid-template-columns: 0.9fr 1.1fr; align-items:start">
     <svg class="fig" viewBox="36 568 282 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image href="img/web_full.png" x="0" y="0" width="1200" height="1530"/></svg>
     <div>
-      <p><b>bereik</b>: welke waardes je verwacht. Hier <code>-10 … 35</code> °C. Het laagste getal wordt 0, het hoogste 255.</p>
-      <p>Het weer was <b>8,4 °C</b>: dat ligt iets onder het midden, dus <b>104</b> van de 255.</p>
+      <p><b>bereik</b>: welke values je verwacht. Hier <code>-10 … 35</code> °C. Het laagste getal wordt 0, het hoogste 255.</p>
+      <p>Het weer was <b>8,6 °C</b>: dat ligt iets onder het midden, dus <b>105</b> van de 255.</p>
       <p><b>uitgang</b>: wat de Arduino doet met dat getal.</p>
       <ul>
-        <li><b>servo</b>: 0..255 wordt 0..180 graden. Hier: <code>w s 9 73</code> = servo op pin 9 naar 73°.</li>
-        <li><b>PWM</b>: led dimmen of motor sneller/langzamer. <code>w a 5 48</code> = pin 5 op 48 van 255.</li>
+        <li><b>servo</b>: 0..255 wordt 0..180 graden. Hier: <code>w s 9 74</code> = servo op pin 9 naar 74°.</li>
+        <li><b>PWM</b>: led dimmen of motor sneller/langzamer. <code>w a 5 46</code> = pin 5 op 46 van 255.</li>
         <li><b>aan/uit</b>: boven de helft aan, eronder uit. <code>w d 7 1</code> = pin 7 aan.</li>
       </ul>
       <p><b>slider</b>: sleep om te testen zonder op de data te wachten.</p>
@@ -549,8 +638,10 @@
     <tr><td>Objecten met een rode/gestippelde rand, of <i>no such object</i> in de console</td><td>Je Max is te oud. Je hebt <b>9.2 of nieuwer</b> nodig.</td></tr>
     <tr><td>Er gebeurt niets als je op <code>get …</code> klikt</td><td>Zet de patch <b>op slot</b> (<span class="kbd">⌘ E</span> / <span class="kbd">Ctrl E</span>).</td></tr>
     <tr><td><code>fout …</code> bij de status</td><td>Heb je internet? Klopt de URL? Plak de URL in je browser: krijg je JSON te zien?</td></tr>
-    <tr><td>Status 200, maar de getallen blijven 0</td><td>Het pad in <code>[route]</code> klopt niet. Zet <b>print</b> aan en kijk in de Max Console
-      hoe het pad precies heet. Let op hoofdletters en punten.</td></tr>
+    <tr><td>Status 200, maar de getallen blijven 0</td><td>De key in <code>[route]</code> klopt niet. Zet <b>print</b> aan en kijk in de Max Console
+      hoe de key precies heet. Let op hoofdletters en punten.</td></tr>
+    <tr><td><i>could not retrieve key …</i> in de console</td><td>De <code>[dict]</code> vraagt een key die niet in het antwoord zit. Kijk in de dict
+      (dubbelklik) welke keys er wél zijn.</td></tr>
     <tr><td><code>status 429</code></td><td>Je vraagt te vaak. Zet de toggle uit en wacht een minuut.</td></tr>
   </table>
   <h3>Route B · browser</h3>
@@ -570,16 +661,16 @@
 <!-- ============================================================ 6 ADVANCED -->
 <section class="page" id="advanced">
   <h2>6 · Verder: de andere API-patches (advanced)</h2>
-  <p>Werken route A (met 3b) of B? Dan kun je verder met deze patches, ook in <code>apis/mm.APIs/</code>.
-    Ze gebruiken dezelfde ideeën (URL → JSON → pad → getal), maar doen meer.</p>
+  <p>Werken route A (met 3b) of B? Dan kun je verder met deze patches, ook in <code>mm.APIs/</code>.
+    Ze gebruiken dezelfde ideeën (URL → JSON → key → getal), maar doen meer.</p>
   <table>
     <tr><th style="width:27%">Patch</th><th>Wat doet het?</th><th style="width:18%">Nodig</th></tr>
     <tr><td><b>mm.v8_API</b> / <b>mm.v8_API_NL</b></td><td>De grote broer van de simple starter en de Max-versie van route B: kies een API, blader door de JSON en
-      stuur tot 4 waardes naar servo's of pinnen via de CMD-sketch. Met een klein webpagina'tje dat Max zelf serveert.</td><td>Max 9.2+, Arduino optioneel</td></tr>
+      stuur tot 4 values naar servo's of pinnen via de CMD-sketch. Met een klein webpagina'tje dat Max zelf serveert.</td><td>Max 9.2+, Arduino optioneel</td></tr>
     <tr><td><b>mm.v8_REST_starter</b></td><td>Niet alleen data <i>ophalen</i> (GET) maar ook <i>versturen</i> (POST, PUT, PATCH, DELETE), met eigen headers.
       Voor API's waar je iets naartoe stuurt.</td><td>Max 9.2+</td></tr>
-    <tr><td><b>mm.uvAPI</b></td><td>De UV-index van weatherapi.com. Leert je werken met een <b>API-sleutel</b>: die staat in een eigen bestand
-      <code>keys.json</code> naast de patch (kopie van <code>keys.example.json</code>), en gaat nooit mee naar GitHub.</td><td>gratis key van weatherapi.com</td></tr>
+    <tr><td><b>mm.uvAPI</b></td><td>De UV-index van weatherapi.com. Leert je werken met een <b>API-key</b>: die staat in een eigen bestand
+      <code>keys.json</code> naast de patch (kopie van <code>keys.example.json</code>), en gaat nooit mee naar GitHub.</td><td>gratis API-key van weatherapi.com</td></tr>
     <tr><td><b>mm.issAPI</b></td><td>Positie van het ISS met <code>[maxurl]</code> en de Arduino-module. Zie hoofdstuk 3b.</td><td>Max 9+, Arduino</td></tr>
     <tr><td><b>mm.moon_API</b></td><td>Informatie over de stand van de maan.</td><td>Max 9+</td></tr>
     <tr><td><b>mm.NASA_FireballAPI</b></td><td>Vuurbollen (meteoren) uit de database van NASA, met <b>Node for Max</b>. Zoeken op datum, energie, plaats.</td><td>Node.js; eenmalig <code>npm install</code></td></tr>
@@ -587,28 +678,30 @@
 
   <h3>Je eigen API toevoegen</h3>
   <ul>
-    <li><b>Route A:</b> maak een nieuw bericht <code>get https://…</code> en verbind het met de fetcher. Zoek de paden met <b>print</b>.</li>
+    <li><b>Route A:</b> maak een nieuw bericht <code>get https://…</code> en verbind het met de fetcher. Zoek de keys met <b>print</b>.</li>
     <li><b>Route B:</b> plak de URL in het invoerveld en klik <b>gebruik</b>. Wil je hem als knop? Kopieer een blok in <code>presets.js</code> en pas het aan.</li>
   </ul>
-  <p>Leuke gratis API's zonder sleutel om mee te beginnen: <b>open-meteo.com</b> (weer, luchtkwaliteit, overal ter wereld),
+  <p>Leuke gratis API's zonder API-key om mee te beginnen: <b>open-meteo.com</b> (weer, luchtkwaliteit, overal ter wereld),
     <b>wheretheiss.at</b> (ISS), <b>earthquake.usgs.gov</b> (aardbevingen), <b>api.carbonintensity.org.uk</b> (stroom).</p>
-
 </section>
 
 <section class="page" id="woordenlijst">
   <h2>7 · Woordenlijst</h2>
   <table>
-    <tr><td style="width:22%"><b>API</b></td><td>Een adres op internet dat je data geeft als je erom vraagt.</td></tr>
+    <tr><td style="width:24%"><b>API</b></td><td>Een adres op internet dat je data geeft als je erom vraagt.</td></tr>
     <tr><td><b>URL</b></td><td>Een webadres, zoals <code>https://api.wheretheiss.at/v1/satellites/25544</code>.</td></tr>
-    <tr><td><b>JSON</b></td><td>De tekstvorm van het antwoord: namen met waardes, tussen <code>{ }</code>.</td></tr>
-    <tr><td><b>pad</b></td><td>De naam van een waarde in JSON, met punten bij groepjes: <code>current.temperature_2m</code>.</td></tr>
+    <tr><td><b>JSON</b></td><td>De tekstvorm van het antwoord: keys met values, tussen <code>{ }</code>.</td></tr>
+    <tr><td><b>key</b></td><td>De naam van een waarde in JSON, bijvoorbeeld <code>altitude</code>. Zit hij in een groepje, dan zet je de keys achter elkaar:
+      <code>current.temperature_2m</code> (in <code>[dict]</code>: <code>current::temperature_2m</code>).</td></tr>
+    <tr><td><b>value</b></td><td>De waarde die bij een key hoort: een getal, tekst, of weer een groepje keys.</td></tr>
+    <tr><td><b>key-value pair</b></td><td>Een key met zijn value, zoals <code>"altitude": 415.96</code>. JSON is een verzameling key-value pairs.</td></tr>
     <tr><td><b>dict</b></td><td>Het Max-object dat JSON kan bewaren.</td></tr>
     <tr><td><b>fetch</b></td><td>"Ophalen": de JavaScript-functie die een URL opvraagt.</td></tr>
     <tr><td><b>status 200</b></td><td>Het antwoord van de server: "gelukt". 404 = niet gevonden, 429 = te vaak gevraagd.</td></tr>
     <tr><td><b>CORS</b></td><td>Een regel van de browser: een API moet toestaan dat een webpagina hem leest.</td></tr>
     <tr><td><b>PWM</b></td><td>Snel aan/uit schakelen, zodat een led dimt of een motor langzamer draait. Waarde 0..255.</td></tr>
     <tr><td><b>servo</b></td><td>Een motortje dat naar een hoek draait, van 0 tot 180 graden.</td></tr>
-    <tr><td><b>API-sleutel (key)</b></td><td>Een persoonlijke code voor sommige API's. Geheim houden, nooit op GitHub.</td></tr>
+    <tr><td><b>API-key</b></td><td>Een geheime, persoonlijke code voor sommige API's. Niet hetzelfde als een key in JSON. Geheim houden, nooit op GitHub.</td></tr>
   </table>
 </section>
 
