@@ -1,1169 +1,915 @@
 {
- "patcher": {
-  "fileversion": 1,
-  "appversion": {
-   "major": 9,
-   "minor": 2,
-   "revision": 1,
-   "architecture": "x64",
-   "modernui": 1
-  },
-  "classnamespace": "box",
-  "rect": [
-   40.0,
-   60.0,
-   1260.0,
-   1000.0
-  ],
-  "gridsize": [
-   15.0,
-   15.0
-  ],
-  "default_fontsize": 12.0,
-  "boxes": [
-   {
-    "box": {
-     "id": "obj-1",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      12,
-      400,
-      34.0
-     ],
-     "text": "v8 simpele starter",
-     "fontsize": 24.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "fontface": 1
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 2,
+            "revision": 1,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "box",
+        "rect": [ 34.0, 95.0, 1660.0, 988.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-65",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 2308.0, 144.5, 67.0, 22.0 ],
+                    "text": "r to_parser_nl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-64",
+                    "linecount": 2,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2333.0, 173.0, 150.0, 33.0 ],
+                    "presentation_linecount": 2,
+                    "text": "hetzelfde als de codebox, dubbelklik erop"
+                }
+            },
+            {
+                "box": {
+                    "filename": "none",
+                    "id": "obj-63",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 2308.0, 208.0, 83.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "embed": 1,
+                        "parameter_enable": 0
+                    },
+                    "text": "v8 @embed 1",
+                    "textfile": {
+                        "text": "// READER: dictionary <naam>  →  elke waarde als Max-bericht: <pad> <waarde>\n// bijv. \"latitude 52.3\"  of  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false wordt 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
+                        "filename": "none",
+                        "flags": 1,
+                        "embed": 1,
+                        "autowatch": 1
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-61",
+                    "linecount": 2,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 594.0, 188.0, 150.0, 33.0 ],
+                    "text": "hetzelfde als de codebox, dubbelklik erop"
+                }
+            },
+            {
+                "box": {
+                    "filename": "none",
+                    "id": "obj-59",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 594.0, 225.0, 83.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "embed": 1,
+                        "parameter_enable": 0
+                    },
+                    "text": "v8 @embed 1",
+                    "textfile": {
+                        "text": "// FETCHER: get <url>  →  haalt JSON op en schrijft het in [dict api_data_nl]\noutlets = 2; // links: dictionary api_data_nl   rechts: status\n\nconst data = new Dict(\"api_data_nl\");\n\nasync function get(url) {\n  try {\n    const response = await fetch(url);\n    let json = await response.json();\n    if (Array.isArray(json)) json = { items: json }; // een dict wil sleutels\n    data.parse(JSON.stringify(json));\n    outlet(1, \"status\", response.status);\n    outlet(0, \"dictionary\", data.name);\n  } catch (error) {\n    outlet(1, \"fout\", error.message);\n  }\n}\n",
+                        "filename": "none",
+                        "flags": 1,
+                        "embed": 1,
+                        "autowatch": 1
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-58",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 833.0, 319.0, 341.48936170212767, 115.64613661814114 ]
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-57",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 34.16666666666666, 477.3333333333333, 69.0, 22.0 ],
+                    "text": "s to_parser_nl"
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-55",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1717.0, 139.0, 67.0, 22.0 ],
+                    "text": "r to_parser_nl"
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-54",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 856.0, 283.0, 69.0, 22.0 ],
+                    "text": "s to_parser_nl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-53",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1314.0, 156.0, 150.0, 20.0 ],
+                    "text": "klik om de inhoud van de dict te zien"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-49",
+                    "maxclass": "button",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1280.0, 153.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-45",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1284.0, 421.0, 329.0, 155.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-47",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1399.0, 357.0, 113.13868613138685, 22.0 ],
+                    "text": "164.874887"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-46",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1290.0, 357.0, 99.27007299270072, 22.0 ],
+                    "text": "1.519497"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-44",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "" ],
+                    "patching_rect": [ 1356.0, 321.0, 170.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0
+                    },
+                    "text": "dict.unpack latitude: longitude:"
+                }
+            },
+            {
+                "box": {
+                    "fontface": 1,
+                    "fontsize": 24.0,
+                    "id": "obj-1",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 20.0, 12.0, 400.0, 33.0 ],
+                    "text": "v8 simpele starter",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-2",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 20.0, 46.0, 700.0, 20.0 ],
+                    "text": "Web-API → [v8 fetcher] → [dict] → [v8 reader] → [route] → getallen. Werkt met Max 9.2+.",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-3",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 434.0, 18.5, 300.0, 20.0 ],
+                    "text": "By Mark Meeuwenoord · www.dinggoo.nl · 2026",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontface": 1,
+                    "fontsize": 16.0,
+                    "id": "obj-4",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 20.0, 85.0, 300.0, 24.0 ],
+                    "text": "1 · OPHALEN",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 20.0, 115.0, 330.0, 22.0 ],
+                    "text": "get https://api.wheretheiss.at/v1/satellites/25544"
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-6",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 360.0, 115.0, 200.0, 20.0 ],
+                    "text": "← positie van het ISS",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-7",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 20.0, 145.0, 560.0, 22.0 ],
+                    "text": "get https://api.open-meteo.com/v1/forecast?latitude=52.37&longitude=4.89&current=temperature_2m"
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-8",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 585.0, 146.0, 160.0, 20.0 ],
+                    "text": "← weer in Amsterdam",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-9",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 20.0, 180.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-10",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "bang" ],
+                    "patching_rect": [ 50.0, 180.0, 75.0, 22.0 ],
+                    "text": "metro 5000"
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-11",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 130.0, 180.0, 100.0, 20.0 ],
+                    "text": "← elke 5 s",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "code": "// FETCHER: get <url>  →  haalt JSON op en schrijft het in [dict api_data_nl]\noutlets = 2; // links: dictionary api_data_nl   rechts: status\n\nconst data = new Dict(\"api_data_nl\");\n\nasync function get(url) {\n  try {\n    const response = await fetch(url);\n    let json = await response.json();\n    if (Array.isArray(json)) json = { items: json }; // een dict wil sleutels\n    data.parse(JSON.stringify(json));\n    outlet(1, \"status\", response.status);\n    outlet(0, \"dictionary\", data.name);\n  } catch (error) {\n    outlet(1, \"fout\", error.message);\n  }\n}\n",
+                    "filename": "none",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-12",
+                    "maxclass": "v8.codebox",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 20.0, 220.0, 560.0, 250.0 ],
+                    "saved_object_attributes": {
+                        "parameter_enable": 0
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-13",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 561.0, 494.0, 80.0, 22.0 ],
+                    "text": "prepend set"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-14",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 561.0, 524.0, 140.0, 22.0 ],
+                    "text": "status 200"
+                }
+            },
+            {
+                "box": {
+                    "fontface": 1,
+                    "fontsize": 16.0,
+                    "id": "obj-15",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 833.0, 90.0, 240.0, 24.0 ],
+                    "text": "1b · OF: [maxurl]",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-16",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 833.0, 119.0, 319.0, 20.0 ],
+                    "text": "Hetzelfde zonder code. De reader hieronder werkt met allebei.",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-17",
+                    "linecount": 3,
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 833.0, 155.0, 230.0, 49.0 ],
+                    "text": "clear, set url https://api.wheretheiss.at/v1/satellites/25544, set parse_type json, bang"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-18",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 5,
+                    "outlettype": [ "dictionary", "", "", "", "" ],
+                    "patching_rect": [ 833.0, 215.0, 150.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0,
+                        "parameter_enable": 0,
+                        "parameter_mappable": 0
+                    },
+                    "text": "dict maxurl_request_nl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-19",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "dictionary", "" ],
+                    "patching_rect": [ 833.0, 245.0, 60.0, 22.0 ],
+                    "text": "maxurl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-20",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 1280.0, 245.0, 120.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0
+                    },
+                    "text": "dict.unpack body:"
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-21",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1405.0, 246.0, 116.0, 20.0 ],
+                    "text": "← body = de JSON",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontface": 1,
+                    "fontsize": 16.0,
+                    "id": "obj-22",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1273.0, 91.0, 300.0, 24.0 ],
+                    "text": "2 · DE DICT",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-23",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1273.0, 117.0, 380.0, 20.0 ],
+                    "text": "de fetcher schrijft in [dict api_data_nl]. Dubbelklik erop, of kijk hier:",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.9994240403, 0.9855536819, 0.0, 1.0 ],
+                    "id": "obj-24",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 5,
+                    "outlettype": [ "dictionary", "", "", "", "" ],
+                    "patching_rect": [ 1280.0, 193.0, 120.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0,
+                        "parameter_enable": 0,
+                        "parameter_mappable": 0
+                    },
+                    "text": "dict api_data_nl"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-25",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 20.0, 516.0, 341.48936170212767, 115.64613661814114 ]
+                }
+            },
+            {
+                "box": {
+                    "fontface": 1,
+                    "fontsize": 16.0,
+                    "id": "obj-26",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1723.0, 90.0, 300.0, 24.0 ],
+                    "text": "3 · DICT → MAX-DATA",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-27",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1725.0, 117.0, 700, 20.0 ],
+                    "text": "de reader stuurt elke waarde als  <pad> <waarde>.  Pak wat je nodig hebt met [route]:",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "code": "// READER: dictionary <naam>  →  elke waarde als Max-bericht: <pad> <waarde>\n// bijv. \"latitude 52.3\"  of  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false wordt 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
+                    "filename": "none",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-28",
+                    "maxclass": "v8.codebox",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1717.0, 170.66666666666669, 560.0, 280.0 ],
+                    "saved_object_attributes": {
+                        "parameter_enable": 0
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-29",
+                    "maxclass": "newobj",
+                    "numinlets": 5,
+                    "numoutlets": 5,
+                    "outlettype": [ "", "", "", "", "" ],
+                    "patching_rect": [ 1717.0, 465.6666666666667, 400.0, 22.0 ],
+                    "text": "route latitude longitude altitude current.temperature_2m"
+                }
+            },
+            {
+                "box": {
+                    "format": 6,
+                    "id": "obj-30",
+                    "maxclass": "flonum",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1717.0, 500.6666666666667, 100.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-31",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1717.0, 525.6666666666667, 105.0, 20.0 ],
+                    "text": "latitude",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "format": 6,
+                    "id": "obj-32",
+                    "maxclass": "flonum",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1826.0, 500.6666666666667, 100.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-33",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1826.0, 525.6666666666667, 105.0, 20.0 ],
+                    "text": "longitude",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "format": 6,
+                    "id": "obj-34",
+                    "maxclass": "flonum",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1936.0, 500.6666666666667, 100.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-35",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1936.0, 525.6666666666667, 105.0, 20.0 ],
+                    "text": "altitude",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "format": 6,
+                    "id": "obj-36",
+                    "maxclass": "flonum",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 2046.0, 500.6666666666667, 100.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-37",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2046.0, 525.6666666666667, 137.0, 20.0 ],
+                    "text": "current.temperature_2m",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-38",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1717.0, 565.6666666666667, 700.0, 20.0 ],
+                    "text": "Andere API? Klik op 'print', zoek het pad in de Max Console en typ het in [route].",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-39",
+                    "maxclass": "toggle",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "int" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1700.0, 615.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-40",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1700.0, 644.0, 40.0, 22.0 ],
+                    "text": "gate"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-41",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1700.0, 675.0, 70.0, 22.0 ],
+                    "text": "print api"
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-42",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1729.0, 616.0, 50.0, 20.0 ],
+                    "text": "print",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            },
+            {
+                "box": {
+                    "fontsize": 12.0,
+                    "id": "obj-43",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1775.0, 616.0, 230.0, 20.0 ],
+                    "text": "← elk pad + waarde naar de Max Console",
+                    "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-10", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-13", 0 ],
+                    "source": [ "obj-12", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-25", 0 ],
+                    "order": 1,
+                    "source": [ "obj-12", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-57", 0 ],
+                    "order": 0,
+                    "source": [ "obj-12", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-14", 0 ],
+                    "source": [ "obj-13", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-18", 0 ],
+                    "source": [ "obj-17", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-19", 0 ],
+                    "source": [ "obj-18", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-54", 0 ],
+                    "order": 0,
+                    "source": [ "obj-19", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-58", 0 ],
+                    "order": 1,
+                    "source": [ "obj-19", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-44", 0 ],
+                    "order": 0,
+                    "source": [ "obj-20", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-45", 0 ],
+                    "order": 1,
+                    "source": [ "obj-20", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-20", 0 ],
+                    "source": [ "obj-24", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-29", 0 ],
+                    "order": 1,
+                    "source": [ "obj-28", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-40", 1 ],
+                    "order": 0,
+                    "source": [ "obj-28", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-30", 0 ],
+                    "source": [ "obj-29", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-32", 0 ],
+                    "source": [ "obj-29", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-34", 0 ],
+                    "source": [ "obj-29", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-36", 0 ],
+                    "source": [ "obj-29", 3 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-40", 0 ],
+                    "source": [ "obj-39", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-41", 0 ],
+                    "source": [ "obj-40", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-46", 1 ],
+                    "source": [ "obj-44", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-47", 1 ],
+                    "source": [ "obj-44", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-24", 0 ],
+                    "source": [ "obj-49", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-12", 0 ],
+                    "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-28", 0 ],
+                    "source": [ "obj-55", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-63", 0 ],
+                    "source": [ "obj-65", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-12", 0 ],
+                    "source": [ "obj-7", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-10", 0 ],
+                    "source": [ "obj-9", 0 ]
+                }
+            }
+        ],
+        "autosave": 0,
+        "toolbaradditions": [ "BEAP", "Vsynth", "Vizzie", "Auzzie", "ABL Effect Modules" ]
     }
-   },
-   {
-    "box": {
-     "id": "obj-2",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      46,
-      700,
-      20.0
-     ],
-     "text": "Web-API \u2192 [v8 fetcher] \u2192 [dict] \u2192 [v8 reader] \u2192 [route] \u2192 getallen. Werkt met Max 9.2+.",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-3",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      900,
-      20,
-      300,
-      20.0
-     ],
-     "text": "By Mark Meeuwenoord \u00b7 www.dinggoo.nl \u00b7 2026",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-4",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      85,
-      300,
-      24.0
-     ],
-     "text": "1 \u00b7 OPHALEN",
-     "fontsize": 16.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "fontface": 1
-    }
-   },
-   {
-    "box": {
-     "id": "obj-5",
-     "maxclass": "message",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      20,
-      115,
-      330,
-      22.0
-     ],
-     "text": "get https://api.wheretheiss.at/v1/satellites/25544"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-6",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      360,
-      115,
-      200,
-      20.0
-     ],
-     "text": "\u2190 positie van het ISS",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-7",
-     "maxclass": "message",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      20,
-      145,
-      560,
-      22.0
-     ],
-     "text": "get https://api.open-meteo.com/v1/forecast?latitude=52.37&longitude=4.89&current=temperature_2m"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-8",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      590,
-      145,
-      160,
-      20.0
-     ],
-     "text": "\u2190 weer in Amsterdam",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-9",
-     "maxclass": "toggle",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      20,
-      180,
-      24,
-      24.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-10",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      50,
-      180,
-      75,
-      22.0
-     ],
-     "text": "metro 5000"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-11",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      130,
-      180,
-      100,
-      20.0
-     ],
-     "text": "\u2190 elke 5 s",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-12",
-     "maxclass": "v8.codebox",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      20,
-      220,
-      560,
-      250
-     ],
-     "code": "// FETCHER: get <url>  \u2192  haalt JSON op en schrijft het in [dict api_data_nl]\noutlets = 2; // links: dictionary api_data_nl   rechts: status\n\nconst data = new Dict(\"api_data_nl\");\n\nasync function get(url) {\n  try {\n    const response = await fetch(url);\n    let json = await response.json();\n    if (Array.isArray(json)) json = { items: json }; // een dict wil sleutels\n    data.parse(JSON.stringify(json));\n    outlet(1, \"status\", response.status);\n    outlet(0, \"dictionary\", data.name);\n  } catch (error) {\n    outlet(1, \"fout\", error.message);\n  }\n}\n",
-     "filename": "none",
-     "fontface": 0,
-     "fontname": "<Monospaced>",
-     "fontsize": 12.0,
-     "saved_object_attributes": {
-      "parameter_enable": 0
-     }
-    }
-   },
-   {
-    "box": {
-     "id": "obj-13",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      590,
-      450,
-      80,
-      22.0
-     ],
-     "text": "prepend set"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-14",
-     "maxclass": "message",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      680,
-      450,
-      140,
-      22.0
-     ],
-     "text": ""
-    }
-   },
-   {
-    "box": {
-     "id": "obj-15",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      600,
-      220,
-      240,
-      24.0
-     ],
-     "text": "1b \u00b7 OF: [maxurl]",
-     "fontsize": 16.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "fontface": 1
-    }
-   },
-   {
-    "box": {
-     "id": "obj-16",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      600,
-      245,
-      240,
-      34.0
-     ],
-     "text": "Hetzelfde zonder code. De reader hieronder werkt met allebei.",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-17",
-     "maxclass": "message",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      600,
-      285,
-      230,
-      50.0
-     ],
-     "text": "clear, set url https://api.wheretheiss.at/v1/satellites/25544, set parse_type json, bang"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-18",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 4,
-     "outlettype": [
-      "",
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      600,
-      345,
-      150,
-      22.0
-     ],
-     "text": "dict maxurl_request_nl"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-19",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      600,
-      375,
-      60,
-      22.0
-     ],
-     "text": "maxurl"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-20",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      600,
-      405,
-      120,
-      22.0
-     ],
-     "text": "dict.unpack body:"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-21",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      725,
-      405,
-      115,
-      20.0
-     ],
-     "text": "\u2190 body = de JSON",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-22",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      850,
-      85,
-      300,
-      24.0
-     ],
-     "text": "2 \u00b7 DE DICT",
-     "fontsize": 16.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "fontface": 1
-    }
-   },
-   {
-    "box": {
-     "id": "obj-23",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      850,
-      112,
-      380,
-      34.0
-     ],
-     "text": "de fetcher schrijft in [dict api_data_nl]. Dubbelklik erop, of kijk hier:",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-24",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 4,
-     "outlettype": [
-      "",
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      850,
-      150,
-      120,
-      22.0
-     ],
-     "text": "dict api_data_nl"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-25",
-     "maxclass": "dict.view",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      850,
-      180,
-      380,
-      290.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-26",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      495,
-      300,
-      24.0
-     ],
-     "text": "3 \u00b7 DICT \u2192 MAX-DATA",
-     "fontsize": 16.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ],
-     "fontface": 1
-    }
-   },
-   {
-    "box": {
-     "id": "obj-27",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      522,
-      700,
-      20.0
-     ],
-     "text": "de reader stuurt elke waarde als  <pad> <waarde>.  Pak wat je nodig hebt met [route]:",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-28",
-     "maxclass": "v8.codebox",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      20,
-      550,
-      560,
-      280
-     ],
-     "code": "// READER: dictionary <naam>  \u2192  elke waarde als Max-bericht: <pad> <waarde>\n// bijv. \"latitude 52.3\"  of  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false wordt 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
-     "filename": "none",
-     "fontface": 0,
-     "fontname": "<Monospaced>",
-     "fontsize": 12.0,
-     "saved_object_attributes": {
-      "parameter_enable": 0
-     }
-    }
-   },
-   {
-    "box": {
-     "id": "obj-29",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 5,
-     "outlettype": [
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      20,
-      845,
-      400,
-      22.0
-     ],
-     "text": "route latitude longitude altitude current.temperature_2m"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-30",
-     "maxclass": "flonum",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      20,
-      880,
-      100,
-      22.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-31",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      905,
-      105,
-      34.0
-     ],
-     "text": "latitude",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-32",
-     "maxclass": "flonum",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      130,
-      880,
-      100,
-      22.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-33",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      130,
-      905,
-      105,
-      34.0
-     ],
-     "text": "longitude",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-34",
-     "maxclass": "flonum",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      240,
-      880,
-      100,
-      22.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-35",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      240,
-      905,
-      105,
-      34.0
-     ],
-     "text": "altitude",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-36",
-     "maxclass": "flonum",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      350,
-      880,
-      100,
-      22.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-37",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      350,
-      905,
-      105,
-      34.0
-     ],
-     "text": "current.temperature_2m",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-38",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      20,
-      945,
-      700,
-      20.0
-     ],
-     "text": "Andere API? Klik op 'print', zoek het pad in de Max Console en typ het in [route].",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-39",
-     "maxclass": "toggle",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      600,
-      550,
-      24,
-      24.0
-     ],
-     "parameter_enable": 0
-    }
-   },
-   {
-    "box": {
-     "id": "obj-40",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      600,
-      580,
-      40,
-      22.0
-     ],
-     "text": "gate"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-41",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      600,
-      610,
-      70,
-      22.0
-     ],
-     "text": "print api"
-    }
-   },
-   {
-    "box": {
-     "id": "obj-42",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      630,
-      552,
-      50,
-      20.0
-     ],
-     "text": "print",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "obj-43",
-     "maxclass": "comment",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      600,
-      640,
-      230,
-      34.0
-     ],
-     "text": "\u2190 elk pad + waarde naar de Max Console",
-     "fontsize": 12.0,
-     "textcolor": [
-      1.0,
-      1.0,
-      1.0,
-      1.0
-     ]
-    }
-   }
-  ],
-  "lines": [
-   {
-    "patchline": {
-     "source": [
-      "obj-9",
-      0
-     ],
-     "destination": [
-      "obj-10",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-10",
-      0
-     ],
-     "destination": [
-      "obj-5",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-5",
-      0
-     ],
-     "destination": [
-      "obj-12",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-7",
-      0
-     ],
-     "destination": [
-      "obj-12",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-12",
-      1
-     ],
-     "destination": [
-      "obj-13",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-13",
-      0
-     ],
-     "destination": [
-      "obj-14",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-17",
-      0
-     ],
-     "destination": [
-      "obj-18",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-18",
-      0
-     ],
-     "destination": [
-      "obj-19",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-19",
-      0
-     ],
-     "destination": [
-      "obj-20",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-12",
-      0
-     ],
-     "destination": [
-      "obj-25",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-12",
-      0
-     ],
-     "destination": [
-      "obj-28",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-20",
-      0
-     ],
-     "destination": [
-      "obj-28",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-20",
-      0
-     ],
-     "destination": [
-      "obj-25",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-28",
-      0
-     ],
-     "destination": [
-      "obj-29",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-29",
-      0
-     ],
-     "destination": [
-      "obj-30",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-29",
-      1
-     ],
-     "destination": [
-      "obj-32",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-29",
-      2
-     ],
-     "destination": [
-      "obj-34",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-29",
-      3
-     ],
-     "destination": [
-      "obj-36",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-39",
-      0
-     ],
-     "destination": [
-      "obj-40",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-28",
-      0
-     ],
-     "destination": [
-      "obj-40",
-      1
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-40",
-      0
-     ],
-     "destination": [
-      "obj-41",
-      0
-     ]
-    }
-   }
-  ]
- }
 }

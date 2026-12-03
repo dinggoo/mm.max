@@ -13,13 +13,166 @@
         "boxes": [
             {
                 "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-65",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 2308.0, 144.5, 67.0, 22.0 ],
+                    "text": "r to_parser"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-64",
+                    "linecount": 2,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 2333.0, 173.0, 150.0, 33.0 ],
+                    "presentation_linecount": 2,
+                    "text": "this is the same as the code box double click"
+                }
+            },
+            {
+                "box": {
+                    "filename": "none",
+                    "id": "obj-63",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 2308.0, 208.0, 83.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "embed": 1,
+                        "parameter_enable": 0
+                    },
+                    "text": "v8 @embed 1",
+                    "textfile": {
+                        "text": "// READER: dictionary <name>  →  every value as a Max message: <path> <value>\n// e.g. \"latitude 52.3\"  or  \"current.temperature_2m 4.2\"\n\nfunction dictionary(name) {\n  const data = JSON.parse(new Dict(name).stringify());\n  walk(data, \"\");\n}\n\nfunction walk(value, path) {\n  if (value !== null && typeof value === \"object\") {\n    for (const key in value) walk(value[key], path ? path + \".\" + key : key);\n  } else if (typeof value === \"boolean\") {\n    outlet(0, path, value ? 1 : 0); // true/false becomes 1/0\n  } else {\n    outlet(0, path, value === null ? \"null\" : value);\n  }\n}\nwalk.local = 1;\n",
+                        "filename": "none",
+                        "flags": 1,
+                        "embed": 1,
+                        "autowatch": 1
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-61",
+                    "linecount": 2,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 594.0, 188.0, 150.0, 33.0 ],
+                    "text": "this is the same as the code box double click"
+                }
+            },
+            {
+                "box": {
+                    "filename": "none",
+                    "id": "obj-59",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 594.0, 225.0, 83.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "embed": 1,
+                        "parameter_enable": 0
+                    },
+                    "text": "v8 @embed 1",
+                    "textfile": {
+                        "text": "// FETCHER: get <url>  →  fetches JSON and writes it into [dict api_data]\noutlets = 2; // left: dictionary api_data   right: status\n\nconst data = new Dict(\"api_data\");\n\nasync function get(url) {\n  try {\n    const response = await fetch(url);\n    let json = await response.json();\n    if (Array.isArray(json)) json = { items: json }; // a dict needs keys\n    data.parse(JSON.stringify(json));\n    outlet(1, \"status\", response.status);\n    outlet(0, \"dictionary\", data.name);\n  } catch (error) {\n    outlet(1, \"error\", error.message);\n  }\n}\n",
+                        "filename": "none",
+                        "flags": 1,
+                        "embed": 1,
+                        "autowatch": 1
+                    }
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-58",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 833.0, 319.0, 341.48936170212767, 115.64613661814114 ]
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-57",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 34.16666666666666, 477.3333333333333, 69.0, 22.0 ],
+                    "text": "s to_parser"
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-55",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 1717.0, 139.0, 67.0, 22.0 ],
+                    "text": "r to_parser"
+                }
+            },
+            {
+                "box": {
+                    "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
+                    "id": "obj-54",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 856.0, 283.0, 69.0, 22.0 ],
+                    "text": "s to_parser"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-53",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1314.0, 156.0, 150.0, 20.0 ],
+                    "text": "hit me to see dict content"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-49",
+                    "maxclass": "button",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "bang" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 1280.0, 153.0, 24.0, 24.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-45",
+                    "maxclass": "dict.view",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 1284.0, 421.0, 329.0, 155.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-47",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 849.6350364963504, 478.00000000000006, 113.13868613138685, 22.0 ],
-                    "presentation_linecount": 2,
+                    "patching_rect": [ 1399.0, 357.0, 113.13868613138685, 22.0 ],
                     "text": "164.874887"
                 }
             },
@@ -30,7 +183,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 726.2773722627737, 478.00000000000006, 99.27007299270072, 22.0 ],
+                    "patching_rect": [ 1290.0, 357.0, 99.27007299270072, 22.0 ],
                     "text": "1.519497"
                 }
             },
@@ -41,7 +194,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "", "", "" ],
-                    "patching_rect": [ 751.094890510949, 441.5036496350366, 170.0, 22.0 ],
+                    "patching_rect": [ 1356.0, 321.0, 170.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0
                     },
@@ -80,7 +233,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 900.0, 20.0, 300.0, 20.0 ],
+                    "patching_rect": [ 434.0, 18.5, 300.0, 20.0 ],
                     "text": "By Mark Meeuwenoord · www.dinggoo.nl · 2026",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -139,7 +292,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 590.0, 145.0, 160.0, 20.0 ],
+                    "patching_rect": [ 585.0, 146.0, 160.0, 20.0 ],
                     "text": "← weather Amsterdam",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -203,7 +356,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 480.0, 478.0, 80.0, 22.0 ],
+                    "patching_rect": [ 561.0, 494.0, 80.0, 22.0 ],
                     "text": "prepend set"
                 }
             },
@@ -214,7 +367,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 480.0, 508.0, 140.0, 22.0 ],
+                    "patching_rect": [ 561.0, 524.0, 140.0, 22.0 ],
                     "text": "status 200"
                 }
             },
@@ -226,7 +379,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 751.094890510949, 203.54744525547454, 240.0, 24.0 ],
+                    "patching_rect": [ 833.0, 90.0, 240.0, 24.0 ],
                     "text": "1b · OR: [maxurl]",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -238,7 +391,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 751.094890510949, 232.74452554744533, 319.0, 20.0 ],
+                    "patching_rect": [ 833.0, 119.0, 319.0, 20.0 ],
                     "text": "Same job without code. The reader below works with both.",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -251,7 +404,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 751.094890510949, 268.51094890510956, 230.0, 49.0 ],
+                    "patching_rect": [ 833.0, 155.0, 230.0, 49.0 ],
                     "text": "clear, set url https://api.wheretheiss.at/v1/satellites/25544, set parse_type json, bang"
                 }
             },
@@ -262,7 +415,7 @@
                     "numinlets": 2,
                     "numoutlets": 5,
                     "outlettype": [ "dictionary", "", "", "", "" ],
-                    "patching_rect": [ 751.094890510949, 328.36496350364973, 150.0, 22.0 ],
+                    "patching_rect": [ 833.0, 215.0, 150.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0,
                         "parameter_enable": 0,
@@ -278,7 +431,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "dictionary", "" ],
-                    "patching_rect": [ 751.094890510949, 358.29197080291976, 60.0, 22.0 ],
+                    "patching_rect": [ 833.0, 245.0, 60.0, 22.0 ],
                     "text": "maxurl"
                 }
             },
@@ -289,7 +442,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 751.094890510949, 388.21897810218985, 120.0, 22.0 ],
+                    "patching_rect": [ 1280.0, 245.0, 120.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0
                     },
@@ -303,7 +456,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 876.6423357664233, 388.21897810218985, 116.0, 20.0 ],
+                    "patching_rect": [ 1405.0, 246.0, 116.0, 20.0 ],
                     "text": "← body = the JSON",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -316,7 +469,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 849.6350364963504, 546.7153284671532, 300.0, 24.0 ],
+                    "patching_rect": [ 1273.0, 91.0, 300.0, 24.0 ],
                     "text": "2 · THE DICT",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -328,19 +481,20 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 849.6350364963504, 573.7226277372263, 380.0, 20.0 ],
+                    "patching_rect": [ 1273.0, 117.0, 380.0, 20.0 ],
                     "text": "the fetcher writes into [dict api_data]. Double-click it, or look here:",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
             },
             {
                 "box": {
+                    "color": [ 0.9994240403, 0.9855536819, 0.0, 1.0 ],
                     "id": "obj-24",
                     "maxclass": "newobj",
                     "numinlets": 2,
                     "numoutlets": 5,
                     "outlettype": [ "dictionary", "", "", "", "" ],
-                    "patching_rect": [ 849.6350364963504, 611.6788321167883, 120.0, 22.0 ],
+                    "patching_rect": [ 1280.0, 193.0, 120.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0,
                         "parameter_enable": 0,
@@ -355,7 +509,7 @@
                     "maxclass": "dict.view",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 849.6350364963504, 641.6058394160583, 380.0, 290.0 ]
+                    "patching_rect": [ 20.0, 516.0, 341.48936170212767, 115.64613661814114 ]
                 }
             },
             {
@@ -366,7 +520,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 20.0, 540.0, 300.0, 24.0 ],
+                    "patching_rect": [ 1723.0, 90.0, 300.0, 24.0 ],
                     "text": "3 · DICT → MAX DATA",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -378,7 +532,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 24.0, 566.0, 700.0, 20.0 ],
+                    "patching_rect": [ 1725.0, 117.0, 536.1702127659574, 20.0 ],
                     "text": "the reader sends every value out as  <path> <value>.  Pick what you need with [route]:",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -395,7 +549,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 20.0, 595.0, 560.0, 280.0 ],
+                    "patching_rect": [ 1717.0, 170.66666666666669, 560.0, 280.0 ],
                     "saved_object_attributes": {
                         "parameter_enable": 0
                     }
@@ -408,7 +562,7 @@
                     "numinlets": 5,
                     "numoutlets": 5,
                     "outlettype": [ "", "", "", "", "" ],
-                    "patching_rect": [ 20.0, 890.0, 400.0, 22.0 ],
+                    "patching_rect": [ 1717.0, 465.6666666666667, 400.0, 22.0 ],
                     "text": "route latitude longitude altitude current.temperature_2m"
                 }
             },
@@ -421,7 +575,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 20.0, 925.0, 100.0, 22.0 ]
+                    "patching_rect": [ 1717.0, 500.6666666666667, 100.0, 22.0 ]
                 }
             },
             {
@@ -431,7 +585,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 20.0, 950.0, 105.0, 20.0 ],
+                    "patching_rect": [ 1717.0, 525.6666666666667, 105.0, 20.0 ],
                     "text": "latitude",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -445,7 +599,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 130.0, 925.0, 100.0, 22.0 ]
+                    "patching_rect": [ 1826.0, 500.6666666666667, 100.0, 22.0 ]
                 }
             },
             {
@@ -455,7 +609,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 130.0, 950.0, 105.0, 20.0 ],
+                    "patching_rect": [ 1826.0, 525.6666666666667, 105.0, 20.0 ],
                     "text": "longitude",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -469,7 +623,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 240.0, 925.0, 100.0, 22.0 ]
+                    "patching_rect": [ 1936.0, 500.6666666666667, 100.0, 22.0 ]
                 }
             },
             {
@@ -479,7 +633,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 240.0, 950.0, 105.0, 20.0 ],
+                    "patching_rect": [ 1936.0, 525.6666666666667, 105.0, 20.0 ],
                     "text": "altitude",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -493,7 +647,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 350.0, 925.0, 100.0, 22.0 ]
+                    "patching_rect": [ 2046.0, 500.6666666666667, 100.0, 22.0 ]
                 }
             },
             {
@@ -503,7 +657,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 350.0, 950.0, 137.0, 20.0 ],
+                    "patching_rect": [ 2046.0, 525.6666666666667, 137.0, 20.0 ],
                     "text": "current.temperature_2m",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -515,7 +669,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 20.0, 990.0, 700.0, 20.0 ],
+                    "patching_rect": [ 1717.0, 565.6666666666667, 700.0, 20.0 ],
                     "text": "Another API? Click 'print', look in the Max Console for the path, and type it into [route].",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -528,7 +682,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 585.0, 825.0, 24.0, 24.0 ]
+                    "patching_rect": [ 1700.0, 615.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -538,7 +692,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 585.0, 855.0, 40.0, 22.0 ],
+                    "patching_rect": [ 1700.0, 644.0, 40.0, 22.0 ],
                     "text": "gate"
                 }
             },
@@ -548,7 +702,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 585.0, 885.0, 70.0, 22.0 ],
+                    "patching_rect": [ 1700.0, 675.0, 70.0, 22.0 ],
                     "text": "print api"
                 }
             },
@@ -559,7 +713,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 615.0, 827.0, 50.0, 20.0 ],
+                    "patching_rect": [ 1729.0, 616.0, 50.0, 20.0 ],
                     "text": "print",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -571,7 +725,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 585.0, 915.0, 230.0, 20.0 ],
+                    "patching_rect": [ 1775.0, 616.0, 230.0, 20.0 ],
                     "text": "← every path + value to the Max Console",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -593,14 +747,14 @@
             {
                 "patchline": {
                     "destination": [ "obj-25", 0 ],
-                    "order": 0,
+                    "order": 1,
                     "source": [ "obj-12", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-28", 0 ],
-                    "order": 1,
+                    "destination": [ "obj-57", 0 ],
+                    "order": 0,
                     "source": [ "obj-12", 0 ]
                 }
             },
@@ -624,29 +778,36 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-20", 0 ],
+                    "destination": [ "obj-54", 0 ],
+                    "order": 0,
                     "source": [ "obj-19", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-25", 0 ],
+                    "destination": [ "obj-58", 0 ],
+                    "order": 1,
+                    "source": [ "obj-19", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-44", 0 ],
                     "order": 0,
                     "source": [ "obj-20", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-28", 0 ],
-                    "order": 2,
+                    "destination": [ "obj-45", 0 ],
+                    "order": 1,
                     "source": [ "obj-20", 0 ]
                 }
             },
             {
                 "patchline": {
-                    "destination": [ "obj-44", 0 ],
-                    "order": 1,
-                    "source": [ "obj-20", 0 ]
+                    "destination": [ "obj-20", 0 ],
+                    "source": [ "obj-24", 0 ]
                 }
             },
             {
@@ -713,8 +874,26 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-24", 0 ],
+                    "source": [ "obj-49", 0 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-12", 0 ],
                     "source": [ "obj-5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-28", 0 ],
+                    "source": [ "obj-55", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-63", 0 ],
+                    "source": [ "obj-65", 0 ]
                 }
             },
             {
