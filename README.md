@@ -41,22 +41,8 @@ AI integrations — chatbots, speech-to-text, audio classification.
 | `mm.OpenAI_Deepgram` | Live speech-to-text (Deepgram) + OpenAI text generation |
 | `mm.jweb-mediapipe-audio` | Real-time audio classification with Google MediaPipe |
 
-### [APIs](apis/)
-Web API integrations with optional Arduino output.
-
-| Project | Description |
-|---|---|
-| `mm.v8_API` | General API reader in Max 9's `[v8]`: ready-made presets (weather, air quality, ISS, crypto, earthquakes…), browse the JSON, map values to servos/pins (Max 9.2+) |
-| `mm.v8_API_NL` | Dutch version of `mm.v8_API` (Nederlandse versie) |
-| `mm.v8_simple_starter` | Simplest `[v8]` example: fetch JSON into a dict, read it out with `[route]` (Max 9.2+) |
-| `mm.v8_REST_starter` | Minimal REST client in `[v8.codebox]`: GET, POST/PUT/PATCH, DELETE, headers (Max 9.2+) |
-| `mm.web_API` | The same as `mm.v8_API` in the browser, no Max: HTML/JS + Arduino via Web Serial |
-| `mm.NASA_FireballAPI` | NASA fireball/meteor data queries (Node for Max) |
-| `mm.issAPI` | ISS live position tracking |
-| `mm.moon_API` | Moon phase information |
-| `mm.uvAPI` | Current UV index from weatherapi.com (API key in a local, gitignored `keys.json`) |
-
-**Own repo:** the API patches are also in [dinggoo/mm.api](https://github.com/dinggoo/mm.api) (students: [CMD-Breda-Avans/mm.api](https://github.com/CMD-Breda-Avans/mm.api)), so you don't need to download all of mm.max. **Beginners:** start with the [tutorial (Dutch, PDF)](apis/tutorial/Tutorial_web-API_beginners_NL.pdf). See the [APIs README](apis/) for details. API keys never go in the repo: put them in a local `keys.json` (gitignored) and commit only a `keys.example.json`.
+### APIs → moved to [mm.api](https://github.com/dinggoo/mm.api)
+The web API patches (mm.v8_API, mm.v8_simple_starter, mm.v8_REST_starter, mm.web_API, mm.issAPI, mm.moon_API, mm.uvAPI, mm.NASA_FireballAPI) and the Dutch beginner tutorial now live in their own repo: [dinggoo/mm.api](https://github.com/dinggoo/mm.api). Students: use the fork [CMD-Breda-Avans/mm.api](https://github.com/CMD-Breda-Avans/mm.api).
 
 ### [Handy Patches](mm.handypatches/)
 35+ pure Max/MSP utility patches — no dependencies, just open and use.
@@ -75,7 +61,7 @@ Experimental and archived projects.
 
 ## General Requirements
 
-- **Max/MSP 8+** — most patches; **Max 9.2+** for the `[v8]` API projects
+- **Max/MSP 8+** — most patches
 - **Arduino IDE** — for uploading `.ino` sketches
 - **Node.js** — for projects using Node for Max (AI, APIs, MQTT)
 - **npm install** — run inside project folders that contain a `package.json`
