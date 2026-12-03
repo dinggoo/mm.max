@@ -127,7 +127,7 @@
       <h3><span class="tag">A</span>In Max</h3>
       <p><b>mm.v8_simple_starter</b></p>
       <p>Je haalt data op in Max en krijgt gewone getallen die je kunt koppelen aan geluid, video of Jitter.</p>
-      <p class="small">Nodig: Max 9.2 of nieuwer.</p>
+      <p class="small">Nodig: Max 9.2 of nieuwer. Optioneel: Arduino (hoofdstuk 3b).</p>
     </div>
     <div class="route">
       <h3><span class="tag">B</span>In de browser</h3>
@@ -143,7 +143,7 @@
     <li>Een laptop met internet</li>
     <li>Route A: <b>Max 9.2 of nieuwer</b> (cycling74.com)</li>
     <li>Route B: <b>Google Chrome</b> of <b>Microsoft Edge</b> en <b>VS Code</b> (code.visualstudio.com)</li>
-    <li>Optioneel voor route B: een <b>Arduino</b> (bijv. Uno) met USB-kabel, een servo en/of een led met weerstand, en de <b>Arduino IDE</b></li>
+    <li>Optioneel (route A en B): een <b>Arduino</b> (bijv. Uno) met USB-kabel, een servo en/of een led met weerstand, en de <b>Arduino IDE</b></li>
   </ul>
   <p class="footer-note" style="margin-top:14pt">Mark Meeuwenoord · CMD Breda · december 2026 · bestanden: github.com/CMD-Breda-Avans/mm.max</p>
 </section>
@@ -154,6 +154,7 @@
     <li><a href="#api">Wat is een API?</a></li>
     <li><a href="#downloaden">De bestanden downloaden</a></li>
     <li><a href="#route-a">Route A: data in Max (mm.v8_simple_starter)</a></li>
+    <li style="list-style:none; margin-left:-2px">3b. <a href="#route-a-arduino">Route A: van data naar je Arduino (mm.issAPI)</a></li>
     <li><a href="#route-b">Route B: data in de browser (mm.web_API)</a></li>
     <li><a href="#problemen">Problemen oplossen</a></li>
     <li><a href="#advanced">Verder: de andere API-patches</a></li>
@@ -365,6 +366,90 @@
     zien wat er in de dict zit: klik op de knop. Kijk hier pas als deel 1 en 3 werken.</div>
 </section>
 
+<!-- ============================================================ 3b ROUTE A + ARDUINO -->
+<section class="page" id="route-a-arduino">
+  <h2>3b · Route A: van data naar je Arduino (mm.issAPI)</h2>
+  <p>Getallen in Max zijn leuk, maar nog leuker als er iets <b>beweegt</b>. In dit deel stuur je de positie van het ruimtestation
+    naar een <b>servo</b> op je Arduino. We gebruiken de patch <code>mm.issAPI.maxpat</code> (in <code>apis/mm.APIs/mm.issAPI/</code>).
+    Je hebt Max 9 of nieuwer nodig.</p>
+  <figure>
+    <img src="img/iss_patch.svg" alt="de patch mm.issAPI">
+  </figure>
+  <table class="legend">
+    <tr><td><span class="dot">A</span></td><td><b>Toggle aan</b> = elke 3 seconden de positie van het ISS ophalen (met <code>[maxurl]</code>, van open-notify.org).</td></tr>
+    <tr><td><span class="dot">B</span></td><td>De <b>lengtegraad</b> (links) en <b>breedtegraad</b> (rechts) van het ISS.</td></tr>
+    <tr><td><span class="dot">C</span></td><td><b>Toggle aan</b> = de lengtegraad gaat door naar de Arduino. Uit = de servo krijgt niets.</td></tr>
+    <tr><td><span class="dot">D</span></td><td>Het getal dat naar <b>pin 6</b> gaat.</td></tr>
+    <tr><td><span class="dot">E</span></td><td><b>Testknoppen</b>: klik op <code>90</code> of <code>30</code> om de servo naar 90° of 30° te sturen.</td></tr>
+    <tr><td><span class="dot">F</span></td><td><b>Toggle</b> voor <b>pin 13</b>: de ingebouwde led op je Arduino (gemarkeerd met <b>L</b>). Handig om de verbinding te testen.</td></tr>
+    <tr><td><span class="dot">G</span></td><td>De <b>Arduino-module</b>. Hij praat met de Arduino. Elke ingang bovenaan hoort bij een pin: van links naar rechts pin 2 t/m 13.</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h3 style="margin-top:0">De Arduino-module</h3>
+  <figure class="shot">
+    <img src="img/iss_module.png" alt="de Arduino-module in Max">
+    <div class="c" style="left:75.6%; top:44.7%">1</div>
+    <div class="c" style="left:2.4%; top:38%">2</div>
+    <div class="c" style="left:42.2%; top:25.3%">3</div>
+    <div class="c" style="left:22.2%; top:46.6%">4</div>
+    <div class="c" style="left:1.6%; top:86%">5</div>
+    <figcaption>Zo ziet de module eruit als je de patch opent: nog niet verbonden, en alle pinnen op <i>Digital</i>.</figcaption>
+  </figure>
+  <table class="legend">
+    <tr><td><span class="dot">1</span></td><td><b>Poort</b>: kies hier je Arduino. Mac: iets met <code>usbmodem…</code> of <code>usbserial…</code>. Windows: <code>COM3</code>, <code>COM4</code>…</td></tr>
+    <tr><td><span class="dot">2</span></td><td><b>SYSTEM ON / OFF</b>: klik om de verbinding te openen. Groen <b>SYSTEM IS ON</b> = verbonden.</td></tr>
+    <tr><td><span class="dot">3</span></td><td>Per pin met een <b>~</b> (3, 5, 6, 9, 10, 11) kies je wat hij doet: <b>Digital</b> (aan/uit, 0 of 1), <b>Analog</b> (dimmen, 0–255) of
+      <b>Servo</b> (hoek, 0–180). <b>Zet pin 6 op Servo.</b></td></tr>
+    <tr><td><span class="dot">4</span></td><td><b>Lezen</b> van de Arduino (knoppen, sensoren). Voor nu: <i>No Readout</i>.</td></tr>
+    <tr><td><span class="dot">5</span></td><td>Hier zie je wat de Arduino terugstuurt: digitale pinnen (vierkantjes) en analoge ingangen A0–A5 (draaiknoppen).</td></tr>
+  </table>
+
+  <h3>Stap voor stap</h3>
+  <div class="step"><div class="num">1</div><div><b>Sketch uploaden</b> (eenmalig): open in de Arduino IDE
+    <code>mm.issAPI/put_this_on-your_arduino/put_this_on-your_arduino.ino</code>, kies je board en poort en klik op <b>Upload</b>.
+    Het is dezelfde CMD-sketch als bij route B. Sluit daarna de <b>Serial Monitor</b>.</div></div>
+  <div class="step"><div class="num">2</div><div><b>Servo aansluiten</b> (USB-kabel los!): oranje/geel → <b>pin 6</b> · rood → <b>5V</b> · bruin/zwart → <b>GND</b>.</div></div>
+  <div class="step"><div class="num">3</div><div>Sluit de Arduino aan, open <code>mm.issAPI.maxpat</code> en zet de patch <b>op slot</b>.</div></div>
+  <div class="step"><div class="num">4</div><div>Kies je Arduino in het <b>poortmenu</b> <span class="dot">1</span> en klik op <b>SYSTEM ON / OFF</b> <span class="dot">2</span>.</div></div>
+  <div class="step"><div class="num">5</div><div><b>Test de verbinding:</b> klik op toggle <span class="dot">F</span>. Gaat de led <b>L</b> op de Arduino aan? Dan werkt het.</div></div>
+  <div class="step"><div class="num">6</div><div>Zet <b>pin 6 op Servo</b> <span class="dot">3</span> en klik op <code>90</code> en <code>30</code> <span class="dot">E</span>. De servo draait.</div></div>
+  <div class="step"><div class="num">7</div><div>Zet toggle <span class="dot">A</span> aan (data ophalen) en toggle <span class="dot">C</span> aan (data naar de servo).</div></div>
+</section>
+
+<section class="page">
+  <h3 style="margin-top:0">De servo blijft op 0 staan? Dan heb je een <code>[scale]</code> nodig</h3>
+  <p>Kijk naar de lengtegraad bij <span class="dot">B</span>: die loopt van <b>-180 tot 180</b>. Een servo kan alleen van <b>0 tot 180</b>.
+    Alles onder 0 wordt gewoon 0. Staat het ISS boven de westkant van de wereld (zoals in de afbeelding: -155), dan doet je servo dus niets.</p>
+  <p>De oplossing is het belangrijkste trucje als je data aan iets fysieks koppelt: <b>omrekenen</b> met <code>[scale]</code>.</p>
+  <pre><span class="k">[scale -180. 180. 0 180]</span>   <span class="c">← van: -180..180   naar: 0..180</span></pre>
+  <div class="step"><div class="num">1</div><div>Zet de patch op <b>bewerken</b> (<span class="kbd">⌘ E</span> / <span class="kbd">Ctrl E</span>).</div></div>
+  <div class="step"><div class="num">2</div><div>Klik op de kabel van de lengtegraad <span class="dot">B</span> naar <code>[gate 1 0]</code> en druk op <span class="kbd">Backspace</span>.</div></div>
+  <div class="step"><div class="num">3</div><div>Druk <span class="kbd">N</span> (nieuw object), klik in de patch en typ <code>scale -180. 180. 0 180</code>.</div></div>
+  <div class="step"><div class="num">4</div><div>Verbind: lengtegraad <span class="dot">B</span> → <code>[scale]</code> → de <b>rechter</b> ingang van <code>[gate 1 0]</code>.</div></div>
+  <div class="step"><div class="num">5</div><div>Op slot zetten. Nu staat de servo op 0° bij -180 (helemaal west), op 90° bij 0 (Greenwich) en op 180° bij 180 (helemaal oost).</div></div>
+  <p class="small">De punt in <code>-180.</code> en <code>180.</code> maakt er een kommagetal (float) van, zodat <code>[scale]</code> nauwkeurig rekent.</p>
+
+  <h3>Andere pinnen, andere dingen</h3>
+  <table>
+    <tr><th>Wat wil je?</th><th>Pin (op module)</th><th>Zet de pin op</th><th>Bereik</th><th>Omrekenen</th></tr>
+    <tr><td>Servo draaien</td><td>3, 5, 6, 9, 10, 11</td><td>Servo</td><td>0–180</td><td><code>[scale … 0 180]</code></td></tr>
+    <tr><td>Led dimmen, motor sneller/langzamer</td><td>3, 5, 6, 9, 10, 11</td><td>Analog</td><td>0–255</td><td><code>[scale … 0 255]</code></td></tr>
+    <tr><td>Led of relais aan/uit</td><td>2 t/m 13</td><td>Digital</td><td>0 of 1</td><td><code>[&gt; 0]</code> geeft 1 als het getal groter is dan 0</td></tr>
+  </table>
+  <p class="small">Weet je niet welke ingang van de module bij welke pin hoort? Zet de patch op bewerken en houd je muis boven een ingang: Max laat de uitleg zien.</p>
+
+  <h3>Opdracht 4 · Een ISS-wijzer</h3>
+  <p>Maak met de <code>[scale]</code> van hierboven een wijzer die laat zien boven welk deel van de wereld het ISS vliegt. Teken een
+    wereldkaart (van west naar oost) in een halve cirkel achter de servo. Het ISS gaat in ongeveer 90 minuten rond de aarde: kijk elke paar minuten.</p>
+  <p><b>Extra:</b> stuur ook de <b>breedtegraad</b> naar een led op <b>pin 9</b> (Analog), met <code>[scale -52. 52. 0 255]</code>:
+    fel boven het noorden, zwak boven het zuiden.</p>
+  <div class="tip"><b>De module in je eigen patch</b>Wil je de getallen uit de simple starter (hoofdstuk 3) naar je Arduino sturen? Selecteer de
+    module in <code>mm.issAPI</code>, kopieer hem (<span class="kbd">⌘ C</span> / <span class="kbd">Ctrl C</span>) en plak hem in je eigen patch
+    (<span class="kbd">⌘ V</span> / <span class="kbd">Ctrl V</span>). Verbind een getal via <code>[scale]</code> met de ingang van de juiste pin.</div>
+</section>
+
 <!-- ============================================================ 4 ROUTE B -->
 <section class="page" id="route-b">
   <h2>4 · Route B: data in de browser met mm.web_API</h2>
@@ -485,7 +570,7 @@
 <!-- ============================================================ 6 ADVANCED -->
 <section class="page" id="advanced">
   <h2>6 · Verder: de andere API-patches (advanced)</h2>
-  <p>Werken route A of B? Dan kun je verder met deze patches, ook in <code>apis/mm.APIs/</code>.
+  <p>Werken route A (met 3b) of B? Dan kun je verder met deze patches, ook in <code>apis/mm.APIs/</code>.
     Ze gebruiken dezelfde ideeën (URL → JSON → pad → getal), maar doen meer.</p>
   <table>
     <tr><th style="width:27%">Patch</th><th>Wat doet het?</th><th style="width:18%">Nodig</th></tr>
@@ -495,8 +580,8 @@
       Voor API's waar je iets naartoe stuurt.</td><td>Max 9.2+</td></tr>
     <tr><td><b>mm.uvAPI</b></td><td>De UV-index van weatherapi.com. Leert je werken met een <b>API-sleutel</b>: die staat in een eigen bestand
       <code>keys.json</code> naast de patch (kopie van <code>keys.example.json</code>), en gaat nooit mee naar GitHub.</td><td>gratis key van weatherapi.com</td></tr>
-    <tr><td><b>mm.issAPI</b></td><td>Positie van het ISS met <code>[maxurl]</code> (de klassieke manier, zonder v8).</td><td>Max 8+</td></tr>
-    <tr><td><b>mm.moon_API</b></td><td>Informatie over de stand van de maan.</td><td>Max 8+</td></tr>
+    <tr><td><b>mm.issAPI</b></td><td>Positie van het ISS met <code>[maxurl]</code> en de Arduino-module. Zie hoofdstuk 3b.</td><td>Max 9+, Arduino</td></tr>
+    <tr><td><b>mm.moon_API</b></td><td>Informatie over de stand van de maan.</td><td>Max 9+</td></tr>
     <tr><td><b>mm.NASA_FireballAPI</b></td><td>Vuurbollen (meteoren) uit de database van NASA, met <b>Node for Max</b>. Zoeken op datum, energie, plaats.</td><td>Node.js; eenmalig <code>npm install</code></td></tr>
   </table>
 
