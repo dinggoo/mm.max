@@ -52,7 +52,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 105.0, 237.0, 293.0, 35.0 ],
-                    "text": "http://api.weatherapi.com/v1/current.json?key=238ab29fbb9c4fb5909140548251606&q=${breda}&aqi=no"
+                    "text": "http://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=${breda}&aqi=no"
                 }
             },
             {
@@ -235,7 +235,7 @@
                         "header": "HTTP/1.1 200 OK\r\nDate: Thu, 26 Nov 2026 10:03:21 GMT\r\nContent-Type: application/json\r\nContent-Length: 901\r\nConnection: keep-alive\r\nVary: Accept-Encoding\r\nServer: BunnyCDN-AMS1-883\r\nCDN-PullZone: 93447\r\nCDN-RequestCountryCode: NL\r\nVary: Accept-Encoding\r\nCache-Control: public, max-age=180\r\nx-ratelimit-limit: 10\r\nx-ratelimit-remaining: 9\r\nx-weatherapi-qpm-left: 100000\r\nCDN-ProxyVer: 1.74\r\nCDN-RequestPullSuccess: True\r\nCDN-RequestPullCode: 200\r\nCDN-CachedAt: 11/26/2026 10:02:13\r\nCDN-EdgeStorageId: 879\r\nCDN-RequestId: cb1306de2cf4136077c86dd368d8e8f6\r\nCDN-Cache: HIT\r\nCDN-Status: 200\r\nCDN-RequestTime: 0\r\n\r\n",
                         "status": 200,
                         "connect_code": 0,
-                        "url": "http://api.weatherapi.com/v1/current.json?key=238ab29fbb9c4fb5909140548251606&q=${breda}&aqi=no",
+                        "url": "http://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=${breda}&aqi=no",
                         "file_time": -1,
                         "total_time": 0.010202,
                         "size_upload": 0.0,
@@ -274,7 +274,7 @@
                 "box": {
                     "data": {
                         "http_method": "get",
-                        "url": "http://api.weatherapi.com/v1/current.json?key=238ab29fbb9c4fb5909140548251606&q=${breda}&aqi=no",
+                        "url": "http://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=${breda}&aqi=no",
                         "parse_type": "json"
                     },
                     "fontname": "Arial",
