@@ -9,8 +9,22 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 95.0, 1660.0, 988.0 ],
+        "rect": [ 34.0, 92.0, 1660.0, 954.0 ],
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-48",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 833.0, 279.0, 120.0, 22.0 ],
+                    "saved_object_attributes": {
+                        "legacy": 0
+                    },
+                    "text": "dict.unpack body:"
+                }
+            },
             {
                 "box": {
                     "color": [ 0.0, 0.9768045545, 0.0, 1.0 ],
@@ -31,7 +45,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 2333.0, 173.0, 150.0, 33.0 ],
-                    "presentation_linecount": 2,
                     "text": "hetzelfde als de codebox, dubbelklik erop"
                 }
             },
@@ -98,7 +111,7 @@
                     "maxclass": "dict.view",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 833.0, 319.0, 341.48936170212767, 115.64613661814114 ]
+                    "patching_rect": [ 838.0, 366.0, 341.48936170212767, 115.64613661814114 ]
                 }
             },
             {
@@ -131,7 +144,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 856.0, 283.0, 100.0, 22.0 ],
+                    "patching_rect": [ 861.0, 330.0, 100.0, 22.0 ],
                     "text": "s to_parser_nl"
                 }
             },
@@ -141,7 +154,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 1314.0, 156.0, 150.0, 20.0 ],
+                    "patching_rect": [ 1314.0, 156.0, 202.0, 20.0 ],
                     "text": "klik om de inhoud van de dict te zien"
                 }
             },
@@ -391,7 +404,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 833.0, 119.0, 319.0, 20.0 ],
+                    "patching_rect": [ 833.0, 119.0, 339.0, 20.0 ],
                     "text": "Hetzelfde zonder code. De reader hieronder werkt met allebei.",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -532,7 +545,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 1725.0, 117.0, 700, 20.0 ],
+                    "patching_rect": [ 1725.0, 117.0, 700.0, 20.0 ],
                     "text": "de reader stuurt elke waarde als  <pad> <waarde>.  Pak wat je nodig hebt met [route]:",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -725,7 +738,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 1775.0, 616.0, 230.0, 20.0 ],
+                    "patching_rect": [ 1775.0, 616.0, 233.0, 20.0 ],
                     "text": "← elk pad + waarde naar de Max Console",
                     "textcolor": [ 1.0, 1.0, 1.0, 1.0 ]
                 }
@@ -778,15 +791,7 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-54", 0 ],
-                    "order": 0,
-                    "source": [ "obj-19", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-58", 0 ],
-                    "order": 1,
+                    "destination": [ "obj-48", 0 ],
                     "source": [ "obj-19", 0 ]
                 }
             },
@@ -870,6 +875,20 @@
                 "patchline": {
                     "destination": [ "obj-47", 1 ],
                     "source": [ "obj-44", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-54", 0 ],
+                    "order": 0,
+                    "source": [ "obj-48", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-58", 0 ],
+                    "order": 1,
+                    "source": [ "obj-48", 0 ]
                 }
             },
             {
