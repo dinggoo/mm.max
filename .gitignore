@@ -8,3 +8,6 @@ node_modules/
 # Logs
 *.log
 
+
+# Local API keys (never commit)
+keys.json

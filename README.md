@@ -46,9 +46,17 @@ Web API integrations with optional Arduino output.
 
 | Project | Description |
 |---|---|
-| `mm.NASA_FireballAPI` | NASA fireball/meteor data queries |
+| `mm.v8_API` | General API reader in Max 9's `[v8]`: ready-made presets (weather, air quality, ISS, crypto, earthquakes…), browse the JSON, map values to servos/pins (Max 9.2+) |
+| `mm.v8_API_NL` | Dutch version of `mm.v8_API` (Nederlandse versie) |
+| `mm.v8_simple_starter` | Simplest `[v8]` example: fetch JSON into a dict, read it out with `[route]` (Max 9.2+) |
+| `mm.v8_REST_starter` | Minimal REST client in `[v8.codebox]`: GET, POST/PUT/PATCH, DELETE, headers (Max 9.2+) |
+| `mm.web_API` | The same as `mm.v8_API` in the browser, no Max: HTML/JS + Arduino via Web Serial |
+| `mm.NASA_FireballAPI` | NASA fireball/meteor data queries (Node for Max) |
 | `mm.issAPI` | ISS live position tracking |
 | `mm.moon_API` | Moon phase information |
+| `mm.uvAPI` | Current UV index from weatherapi.com (API key in a local, gitignored `keys.json`) |
+
+See the [APIs README](apis/) for details. API keys never go in the repo: put them in a local `keys.json` (gitignored) and commit only a `keys.example.json`.
 
 ### [Handy Patches](mm.handypatches/)
 35+ pure Max/MSP utility patches — no dependencies, just open and use.
@@ -67,7 +75,7 @@ Experimental and archived projects.
 
 ## General Requirements
 
-- **Max/MSP 8+** — all patches
+- **Max/MSP 8+** — most patches; **Max 9.2+** for the `[v8]` API projects
 - **Arduino IDE** — for uploading `.ino` sketches
 - **Node.js** — for projects using Node for Max (AI, APIs, MQTT)
 - **npm install** — run inside project folders that contain a `package.json`

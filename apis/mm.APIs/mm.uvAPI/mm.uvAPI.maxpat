@@ -19,7 +19,7 @@
                     "maxclass": "dict.view",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 412.0, 106.0, 279.0, 554.0 ]
+                    "patching_rect": [ 480.0, 106.0, 279.0, 554.0 ]
                 }
             },
             {
@@ -28,7 +28,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 133.0, 589.0, 87.0, 22.0 ],
+                    "patching_rect": [ 133.0, 639.0, 87.0, 22.0 ],
                     "text": "print UV_value"
                 }
             },
@@ -39,20 +39,8 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 105.0, 495.0, 118.0, 22.0 ],
+                    "patching_rect": [ 105.0, 545.0, 118.0, 22.0 ],
                     "text": "get body::current::uv"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-15",
-                    "linecount": 2,
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 105.0, 237.0, 293.0, 35.0 ],
-                    "text": "http://api.weatherapi.com/v1/current.json?key=YOUR_API_KEY&q=${breda}&aqi=no"
                 }
             },
             {
@@ -129,7 +117,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 58.0, 366.0, 24.0, 24.0 ]
+                    "patching_rect": [ 58.0, 416.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -140,7 +128,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 39.0, 452.0, 24.0, 24.0 ]
+                    "patching_rect": [ 39.0, 502.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -150,7 +138,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 172.0, 403.0, 141.0, 22.0 ],
+                    "patching_rect": [ 172.0, 453.0, 141.0, 22.0 ],
                     "text": "progress 901. 901. 0. 0."
                 }
             },
@@ -161,7 +149,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "bang", "" ],
-                    "patching_rect": [ 105.0, 458.0, 189.10660907626152, 22.0 ],
+                    "patching_rect": [ 105.0, 508.0, 189.10660907626152, 22.0 ],
                     "text": "t b l"
                 }
             },
@@ -172,7 +160,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 105.0, 290.0, 91.0, 22.0 ],
+                    "patching_rect": [ 105.0, 340.0, 91.0, 22.0 ],
                     "text": "set url $1, bang"
                 }
             },
@@ -249,7 +237,7 @@
                     "numinlets": 2,
                     "numoutlets": 5,
                     "outlettype": [ "dictionary", "", "", "", "" ],
-                    "patching_rect": [ 105.0, 537.0, 131.0, 22.0 ],
+                    "patching_rect": [ 105.0, 587.0, 131.0, 22.0 ],
                     "saved_object_attributes": {
                         "embed": 1,
                         "legacy": 1,
@@ -266,7 +254,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "dictionary", "" ],
-                    "patching_rect": [ 105.0, 377.0, 45.0, 22.0 ],
+                    "patching_rect": [ 105.0, 427.0, 45.0, 22.0 ],
                     "text": "maxurl"
                 }
             },
@@ -284,7 +272,7 @@
                     "numinlets": 2,
                     "numoutlets": 5,
                     "outlettype": [ "dictionary", "", "", "", "" ],
-                    "patching_rect": [ 105.0, 329.0, 99.0, 23.0 ],
+                    "patching_rect": [ 105.0, 379.0, 99.0, 23.0 ],
                     "saved_object_attributes": {
                         "embed": 1,
                         "legacy": 1,
@@ -293,15 +281,128 @@
                     },
                     "text": "dict @embed 1"
                 }
+            },
+            {
+                "box": {
+                    "id": "obj-k1",
+                    "maxclass": "newobj",
+                    "text": "loadbang",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "bang" ],
+                    "patching_rect": [ 230.0, 110.0, 58.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k2",
+                    "maxclass": "newobj",
+                    "text": "t b b",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "bang", "bang" ],
+                    "patching_rect": [ 230.0, 140.0, 40.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k3",
+                    "maxclass": "message",
+                    "text": "read keys.json, get weatherapi",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 260.0, 172.0, 185.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k4",
+                    "maxclass": "newobj",
+                    "text": "dict",
+                    "numinlets": 2,
+                    "numoutlets": 5,
+                    "outlettype": [ "dictionary", "", "", "", "" ],
+                    "patching_rect": [ 260.0, 204.0, 40.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k5",
+                    "maxclass": "newobj",
+                    "text": "route weatherapi",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 260.0, 236.0, 100.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k10",
+                    "maxclass": "newobj",
+                    "text": "tosymbol",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 370.0, 236.0, 60.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k6",
+                    "maxclass": "message",
+                    "text": "Breda",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 105.0, 205.0, 45.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k11",
+                    "maxclass": "newobj",
+                    "text": "tosymbol",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 105.0, 240.0, 60.0, 22.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k7",
+                    "maxclass": "newobj",
+                    "text": "sprintf symout http://api.weatherapi.com/v1/current.json?q=%s&key=%s&aqi=no",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 105.0, 280.0, 330.0, 35.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k8",
+                    "maxclass": "comment",
+                    "text": "<- city, click to change",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 152.0, 205.0, 105.0, 20.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-k9",
+                    "maxclass": "comment",
+                    "text": "Your API key is read from keys.json next to this patch (not in git). Copy keys.example.json to keys.json and put your weatherapi.com key in it.",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 320.0, 330.0, 150.0, 87.0 ]
+                }
             }
         ],
         "lines": [
-            {
-                "patchline": {
-                    "destination": [ "obj-477", 0 ],
-                    "source": [ "obj-15", 0 ]
-                }
-            },
             {
                 "patchline": {
                     "destination": [ "obj-481", 0 ],
@@ -385,6 +486,66 @@
                 "patchline": {
                     "destination": [ "obj-41", 1 ],
                     "source": [ "obj-83", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k1", 0 ],
+                    "destination": [ "obj-k2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k2", 1 ],
+                    "destination": [ "obj-k3", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k2", 0 ],
+                    "destination": [ "obj-k6", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k3", 0 ],
+                    "destination": [ "obj-k4", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k4", 1 ],
+                    "destination": [ "obj-k5", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k5", 0 ],
+                    "destination": [ "obj-k10", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k10", 0 ],
+                    "destination": [ "obj-k7", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k6", 0 ],
+                    "destination": [ "obj-k11", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k11", 0 ],
+                    "destination": [ "obj-k7", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-k7", 0 ],
+                    "destination": [ "obj-477", 0 ]
                 }
             }
         ],
