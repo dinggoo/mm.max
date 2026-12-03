@@ -10,20 +10,14 @@ Edits by Mark Meeuwenoord 2024
 #include <Adafruit_DotStar.h>
 #include <SPI.h>  // COMMENT OUT THIS LINE FOR GEMMA OR TRINKET
 
-<<<<<<< HEAD
-#define NUMPIXELS 150  // Number of LEDs in strip
-=======
-#define NUMPIXELS 8  // Number of LEDs in strip
->>>>>>> ed6937bfb3c5d55f578c11bc97f1c31664bbe09e
+#define NUMPIXELS 150  // Number of LEDs in strip (set to your strip length)
 
 // Here's how to control the LEDs from any two pins:
 #define DATAPIN 2
 #define CLOCKPIN 3
-<<<<<<< HEAD
-Adafruit_DotStar strip(NUMPIXELS, DATAPIN, CLOCKPIN, DOTSTAR_RGB);
-=======
+// Color order: DOTSTAR_BRG is the Adafruit default.
+// If red/green/blue come out swapped, try DOTSTAR_RGB or DOTSTAR_GRB.
 Adafruit_DotStar strip(NUMPIXELS, DATAPIN, CLOCKPIN, DOTSTAR_BRG);
->>>>>>> ed6937bfb3c5d55f578c11bc97f1c31664bbe09e
 
 void setup() {
   Serial.begin(9600);

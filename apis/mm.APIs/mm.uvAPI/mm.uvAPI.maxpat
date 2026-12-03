@@ -63,7 +63,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 12.0, 346.0, 20.0 ],
-                    "text": "Get data from the ISS space station location phase API"
+                    "text": "Get the current UV index from the weatherapi.com API"
                 }
             },
             {
@@ -85,7 +85,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 6.0, 77.0, 254.0, 33.0 ],
-                    "text": "For info and excact workings of the API see https://wheretheiss.at/w/developer"
+                    "text": "For info and exact workings of the API see https://www.weatherapi.com/docs/"
                 }
             },
             {
