@@ -56,7 +56,7 @@ Web API integrations with optional Arduino output.
 | `mm.moon_API` | Moon phase information |
 | `mm.uvAPI` | Current UV index from weatherapi.com (API key in a local, gitignored `keys.json`) |
 
-See the [APIs README](apis/) for details. API keys never go in the repo: put them in a local `keys.json` (gitignored) and commit only a `keys.example.json`.
+**Beginners:** start with the [tutorial (Dutch, PDF)](apis/tutorial/Tutorial_web-API_beginners_NL.pdf). See the [APIs README](apis/) for details. API keys never go in the repo: put them in a local `keys.json` (gitignored) and commit only a `keys.example.json`.
 
 ### [Handy Patches](mm.handypatches/)
 35+ pure Max/MSP utility patches — no dependencies, just open and use.

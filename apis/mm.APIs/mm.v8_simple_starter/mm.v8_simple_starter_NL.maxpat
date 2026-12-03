@@ -19,7 +19,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 2308.0, 144.5, 67.0, 22.0 ],
+                    "patching_rect": [ 2308.0, 144.5, 100.0, 22.0 ],
                     "text": "r to_parser_nl"
                 }
             },
@@ -108,7 +108,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 34.16666666666666, 477.3333333333333, 69.0, 22.0 ],
+                    "patching_rect": [ 34.16666666666666, 477.3333333333333, 100.0, 22.0 ],
                     "text": "s to_parser_nl"
                 }
             },
@@ -120,7 +120,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 1717.0, 139.0, 67.0, 22.0 ],
+                    "patching_rect": [ 1717.0, 139.0, 100.0, 22.0 ],
                     "text": "r to_parser_nl"
                 }
             },
@@ -131,7 +131,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 856.0, 283.0, 69.0, 22.0 ],
+                    "patching_rect": [ 856.0, 283.0, 100.0, 22.0 ],
                     "text": "s to_parser_nl"
                 }
             },
@@ -415,7 +415,7 @@
                     "numinlets": 2,
                     "numoutlets": 5,
                     "outlettype": [ "dictionary", "", "", "", "" ],
-                    "patching_rect": [ 833.0, 215.0, 150.0, 22.0 ],
+                    "patching_rect": [ 833.0, 215.0, 151.0, 22.0 ],
                     "saved_object_attributes": {
                         "legacy": 0,
                         "parameter_enable": 0,

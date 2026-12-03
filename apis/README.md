@@ -2,6 +2,8 @@
 
 Web API integrations for Max/MSP with optional Arduino output.
 
+**New to APIs? Start with the beginner tutorial (Dutch):** [PDF](tutorial/Tutorial_web-API_beginners_NL.pdf) · [web page](tutorial/index.html) (download the repo and open `tutorial/index.html` in your browser). It covers `mm.v8_simple_starter` (Max) and `mm.web_API` (browser + Arduino) step by step.
+
 ## Projects
 
 ### mm.NASA_FireballAPI

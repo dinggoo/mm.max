@@ -171,8 +171,9 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 105.0, 340.0, 91.0, 22.0 ],
-                    "text": "set url $1, bang"
+                    "patching_rect": [ 105.0, 340.0, 205.0, 35.0 ],
+                    "text": "clear, set http_method get, set parse_type json, set url $1, bang",
+                    "linecount": 2
                 }
             },
             {
